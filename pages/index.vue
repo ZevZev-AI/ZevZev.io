@@ -1,6 +1,7 @@
 <template>
   <div>
     <HeroSection />
+    <StudioShowcase />
     <ConceptSection />
     <TeamTopologySection />
     <FeatureGrid />

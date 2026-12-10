@@ -19,7 +19,8 @@
         <p class="hero__sub" v-html="t.sub" />
 
         <div class="hero__cta">
-          <a class="btn btn--primary" href="#quickstart">{{ t.getStarted }}</a>
+          <a class="btn btn--primary" href="#studio">{{ t.exploreStudio }}</a>
+          <a class="btn btn--ghost" href="#quickstart">{{ t.getStarted }}</a>
           <a class="btn btn--ghost" :href="repo" target="_blank" rel="noopener">
             <IconGithub />
             {{ t.star }}
@@ -97,6 +98,7 @@ const copy = {
     titleLine1: 'Employee as Code.',
     titleLine2: 'Governed by design.',
     sub: 'Define, orchestrate, evaluate, and operate digital employees as versioned software units. Pair <strong>ZevZev Studio</strong> (office &amp; engineering dual workspace) with the open <span class="mono">zevzev.io/v1</span> spec to build an Intelligent Organization.',
+    exploreStudio: 'Explore ZevZev Studio',
     getStarted: 'Quick Start',
     star: 'Star on GitHub',
     analogyK8s: 'manages containers.',
@@ -109,6 +111,7 @@ const copy = {
     titleLine1: '员工即代码，',
     titleLine2: '组织可编排。',
     sub: '把数字员工当作可版本化、可审批、可评估的软件单元来构建与运营。将面向办公与研发双模式的 <strong>ZevZev Studio</strong> 工作台与开放的 <span class="mono">zevzev.io/v1</span> 规范结合，打造日夜接力的智能组织。',
+    exploreStudio: '体验 ZevZev Studio',
     getStarted: '快速开始',
     star: '在 GitHub 加星',
     analogyK8s: '编排容器，',

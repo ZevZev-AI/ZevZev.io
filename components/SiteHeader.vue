@@ -13,11 +13,11 @@
       </a>
 
       <nav class="hd__nav" aria-label="Primary">
+        <a href="#studio">Studio</a>
         <a href="#concept">{{ t.concept }}</a>
         <a href="#team">{{ t.team }}</a>
         <a href="#features">{{ t.modules }}</a>
         <a href="#lifecycle">{{ t.lifecycle }}</a>
-        <a href="#zevops">ZevOps</a>
         <a href="#quickstart">{{ t.quickstart }}</a>
       </nav>
 

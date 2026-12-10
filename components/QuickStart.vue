@@ -102,15 +102,15 @@ curl http://127.0.0.1:7833/v1/employees`,
   {
     id: 'studio' as const,
     label: 'ZevZev Studio',
-    raw: `pnpm install && pnpm build
-pnpm dev:server
-pnpm dev:web`,
-    html: `<span class="tok-comment"># Launch dual-mode ZevZev Studio (Office Folder + Git Worktree)</span>
-<span class="tok-prompt">$</span> <span class="tok-cmd">pnpm dev:server</span>  <span class="tok-comment"># Local execution daemon :4317</span>
-<span class="tok-prompt">$</span> <span class="tok-cmd">pnpm dev:web</span>     <span class="tok-comment"># Visual workbench UI :5173</span>
+    raw: `git clone https://github.com/ZevZev-AI/zevzev-studio.git && cd zevzev-studio
+pnpm install
+pnpm dev`,
+    html: `<span class="tok-comment"># Clone and run open-source ZevZev Studio (Desktop &amp; Web workbench)</span>
+<span class="tok-prompt">$</span> <span class="tok-cmd">git clone https://github.com/ZevZev-AI/zevzev-studio.git &amp;&amp; cd zevzev-studio</span>
+<span class="tok-prompt">$</span> <span class="tok-cmd">pnpm install &amp;&amp; pnpm dev</span>
 
-<span class="tok-out">Studio Ready → </span><span class="tok-key">http://localhost:5173</span> <span class="tok-ok">✓</span>
-<span class="tok-out">Modes: </span><span class="tok-str">Office Folder</span><span class="tok-out"> · </span><span class="tok-str">Git Worktree</span><span class="tok-out"> · </span><span class="tok-gate">Approval Gates</span>`
+<span class="tok-out">ZevZev Studio Ready → </span><span class="tok-key">Desktop + Web Workbench</span> <span class="tok-ok">✓</span>
+<span class="tok-out">Modes: </span><span class="tok-str">Office Folder</span><span class="tok-out"> · </span><span class="tok-str">Git Worktree</span><span class="tok-out"> · </span><span class="tok-str">SSH Remote</span><span class="tok-out"> · </span><span class="tok-gate">Approval Gates</span>`
   }
 ]
 
