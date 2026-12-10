@@ -46,7 +46,7 @@ const copy = {
     lede: 'A decoupled, local-first open core — pairing ZevZev Studio for everyday office and engineering work with declarative Employee-as-Code specs, dual runtimes, and evaluation.',
     items: [
       { title: 'ZevZev Studio', tag: 'office + dev', desc: 'Desktop & web workbench with clean Office Folders for business teams and isolated Git Worktrees + PTY terminals for engineers.' },
-      { title: 'Multi-Employee & Nightly Shifts', tag: 'orchestration', desc: 'Dispatch specialists in parallel or schedule 24×7 autonomous runs — nightly code cleanup, test backfill, and morning reports — with approval gates.' },
+      { title: 'Multi-Employee & Nightly Shifts', tag: 'orchestration', desc: 'Dispatch specialists in parallel or schedule 24×7 autonomous runs — nightly code cleanup, wiki/doc knowledge curation, and morning reports — with approval gates.' },
       { title: 'Dual Runtimes', tag: 'API + CLI', desc: 'Run OpenAI-compatible Model APIs (OpenAI, DeepSeek, Ollama, gateways) alongside CLI coding agents under one portable manifest.' },
       { title: 'Zev CLI & Daemon', tag: '$ zev', desc: 'A decoupled local daemon and terminal-native CLI that holds workspace state, schedules employees, and keeps long runs alive.' },
       { title: 'Employee Registry', tag: 'zevzev.io/v1', desc: 'Store, version, and share declarative employee.yaml manifests — edit visually in Studio or review in Git pull requests.' },
@@ -61,7 +61,7 @@ const copy = {
     lede: '控制面与执行面彻底解耦的本地优先开源核心 —— 兼顾全员日常使用的 ZevZev Studio、声明式员工规范、双执行引擎与评估体系。',
     items: [
       { title: 'ZevZev Studio 工作台', tag: '办公 + 研发', desc: 'Web 与桌面端工作台：业务团队使用清爽的「办公目录空间」，研发按仓库解锁隔离 Git Worktree 与内置 PTY 终端。' },
-      { title: '多员工编排与夜间值守', tag: '智能体编排', desc: '并行派发多位数字员工协同，或编排 7×24 定时班次（夜间代码清理、单测补齐、跨平台打包、晨间简报），高危步骤自动触发人工审批。' },
+      { title: '多员工编排与夜间值守', tag: '智能体编排', desc: '并行派发多位数字员工协同，或编排 7×24 定时班次（夜间代码清理、飞书文档与知识库自动整理、跨平台打包与晨间简报），高危步骤触发人工审批。' },
       { title: '双执行引擎', tag: 'API + CLI', desc: '一套 Employee 清单同时驱动 OpenAI 兼容大模型 API（云端模型、Ollama、统一网关）与研发 CLI Agent，告别厂商锁定。' },
       { title: 'Zev CLI 与本地守护进程', tag: '$ zev', desc: '独立本地守护进程 + 终端原生工作流，持久托管工作区状态与后台任务，关闭界面不中断数字员工执行。' },
       { title: '员工注册中心', tag: 'zevzev.io/v1', desc: '统一版本化管理声明式 employee.yaml 清单 —— 既可在 Studio 可视化编辑，也能像代码一样在 Git 中评审流转。' },
