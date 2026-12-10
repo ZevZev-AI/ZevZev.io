@@ -1,40 +1,45 @@
 :root {
-  /* Palette — dark dev-tool aesthetic */
-  --bg: #0a0a0b;
-  --bg-elev: #111114;
-  --bg-elev-2: #17171b;
-  --surface: #131317;
-  --border: #26262c;
-  --border-soft: #1d1d22;
-  --text: #ededf0;
-  --text-dim: #a1a1aa;
-  --text-faint: #6b6b74;
+  /* ZevZev Brand System 2.0 — Precision Architectural Dark (Obsidian) */
+  --bg: #090b10;
+  --bg-elev: #10131b;
+  --bg-elev-2: #161b26;
+  --surface: #10131b;
+  --border: rgba(255, 255, 255, 0.08);
+  --border-soft: rgba(255, 255, 255, 0.05);
+  --text: #f2f4f8;
+  --text-dim: #94a0b8;
+  --text-faint: #5b667d;
 
-  /* Accent — teal/emerald signal color */
-  --accent: #2dd4a7;
-  --accent-hover: #34e0b3;
-  --accent-dim: rgba(45, 212, 167, 0.12);
-  --accent-glow: rgba(45, 212, 167, 0.35);
+  /* Signature Brand Accent — Zev Cobalt Luminous (unified with .ai / .cn / Studio) */
+  --accent: #4d7cff;
+  --accent-hover: #6992ff;
+  --accent-dim: rgba(77, 124, 255, 0.14);
+  --accent-glow: rgba(77, 124, 255, 0.35);
+
+  /* Semantic Live Runtime — Pulse Mint */
+  --live: #2ee6b8;
+  --gate: #f59e0b;
 
   /* Terminal chrome dots */
   --dot-red: #ff5f57;
   --dot-yellow: #febc2e;
-  --dot-green: #28c840;
+  --dot-green: #2ee6b8;
 
   /* Syntax */
-  --syn-key: #7cc5ff;
-  --syn-str: #8ee6a0;
-  --syn-punct: #6b6b74;
-  --syn-num: #f0a879;
-  --syn-comment: #5c5c66;
+  --syn-key: #7da2ff;
+  --syn-str: #2ee6b8;
+  --syn-punct: #5b667d;
+  --syn-num: #f59e0b;
+  --syn-comment: #5b667d;
 
   --radius: 12px;
   --radius-sm: 8px;
   --maxw: 1120px;
 
-  --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica,
+  --font-display: 'Space Grotesk', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica,
     Arial, 'Apple Color Emoji', 'Segoe UI Emoji', sans-serif;
-  --font-mono: 'SFMono-Regular', ui-monospace, 'Menlo', 'Consolas',
+  --font-mono: 'JetBrains Mono', 'SFMono-Regular', ui-monospace, 'Menlo', 'Consolas',
     'Liberation Mono', monospace;
 }
 
@@ -141,7 +146,7 @@ pre {
 
 .btn--primary {
   background: var(--accent);
-  color: #04140f;
+  color: #ffffff;
   box-shadow: 0 0 0 1px var(--accent), 0 8px 30px -12px var(--accent-glow);
 }
 

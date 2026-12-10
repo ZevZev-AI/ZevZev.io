@@ -50,7 +50,7 @@
             <svg viewBox="0 0 200 448" preserveAspectRatio="none" class="topo__svg">
               <defs>
                 <linearGradient id="wireGradIo" x1="0%" y1="0%" x2="100%" y2="0%">
-                  <stop offset="0%" stop-color="#2dd4a7" />
+                  <stop offset="0%" stop-color="#4d7cff" />
                   <stop offset="100%" stop-color="#7cc5ff" />
                 </linearGradient>
               </defs>
@@ -143,24 +143,24 @@ const copy = {
     crumb: 'workspace · q4-launch · live',
     hint: 'Hover an employee to trace active flows',
     agents: [
-      { id: 'coord', short: 'C', name: 'Coordinator', badge: 'lead', status: 'Orchestrating', color: '#2dd4a7' },
+      { id: 'coord', short: 'C', name: 'Coordinator', badge: 'lead', status: 'Orchestrating', color: '#4d7cff' },
       { id: 'prod-a', short: 'P', name: 'Product · Model A', badge: 'office', status: 'Running', color: '#38bdf8' },
-      { id: 'data', short: 'D', name: 'DataCat', badge: 'data', status: 'Running', color: '#34d399' },
+      { id: 'data', short: 'D', name: 'ZevData', badge: 'data', status: 'Running', color: '#34d399' },
       { id: 'dev', short: 'Z', name: 'ZevDev', badge: 'dev', status: 'Running', color: '#818cf8' },
       { id: 'ops', short: 'O', name: 'ZevOps', badge: 'sre', status: 'Waiting approval', color: '#f59e0b' }
     ],
     primitives: [
       { id: 'brief', title: 'Mission Brief', meta: 'Confirmed · 6 acceptance criteria', detail: 'Broadcast to all 4 specialists', accent: '#7cc5ff', progress: 0, amber: false },
-      { id: 'tasks', title: 'Shared Task Board', meta: '2 running · 3 todo · 4 done', detail: 'Product finished T1 → unlocked T2/T4', accent: '#2dd4a7', progress: 58, amber: false },
+      { id: 'tasks', title: 'Shared Task Board', meta: '2 running · 3 todo · 4 done', detail: 'Product finished T1 → unlocked T2/T4', accent: '#4d7cff', progress: 58, amber: false },
       { id: 'approval', title: 'Plan Approval Gate', meta: 'Human-in-the-loop · Active', detail: 'ZevOps paused for sign-off before rollout', accent: '#f59e0b', progress: 0, amber: true },
-      { id: 'board', title: 'Team Blackboard', meta: '12 posts · async cross-agent sync', detail: 'DataCat read #8–#11 · ZevDev posted #12', accent: '#34d399', progress: 0, amber: false },
-      { id: 'claims', title: 'File Claims', meta: '2 active locks · zero conflicts', detail: 'ZevDev locked auth.ts · DataCat locked q4.csv', accent: '#818cf8', progress: 0, amber: false }
+      { id: 'board', title: 'Team Blackboard', meta: '12 posts · async cross-agent sync', detail: 'ZevData read #8–#11 · ZevDev posted #12', accent: '#34d399', progress: 0, amber: false },
+      { id: 'claims', title: 'File Claims', meta: '2 active locks · zero conflicts', detail: 'ZevDev locked auth.ts · ZevData locked q4.csv', accent: '#818cf8', progress: 0, amber: false }
     ],
     feedTitle: 'RECENT DATAFLOW',
     feedSub: 'blackboard · tasks · approvals',
     feed: [
       { tag: 'blackboard', actor: 'ZevDev', msg: 'posted #12 — synced contract & 94% test pass' },
-      { tag: 'task-board', actor: 'DataCat', msg: 'read #8–#11 and published retention report' },
+      { tag: 'task-board', actor: 'ZevData', msg: 'read #8–#11 and published retention report' },
       { tag: 'approval', actor: 'ZevOps', msg: 'paused at human gate — awaiting confirmation' },
       { tag: 'coordinator', actor: 'Lead', msg: 'notified: T1 & T2 done → triggering final review' }
     ]
@@ -173,24 +173,24 @@ const copy = {
     crumb: 'workspace · q4-launch · 实时',
     hint: '悬停左侧员工高亮数据流路径',
     agents: [
-      { id: 'coord', short: '协', name: '协调器 (Lead)', badge: 'lead', status: '正在调度', color: '#2dd4a7' },
+      { id: 'coord', short: '协', name: '协调器 (Lead)', badge: 'lead', status: '正在调度', color: '#4d7cff' },
       { id: 'prod-a', short: '产', name: '产品专家 · Model A', badge: 'office', status: '进行中', color: '#38bdf8' },
-      { id: 'data', short: '数', name: 'DataCat', badge: 'data', status: '进行中', color: '#34d399' },
+      { id: 'data', short: '数', name: 'ZevData', badge: 'data', status: '进行中', color: '#34d399' },
       { id: 'dev', short: '研', name: 'ZevDev', badge: 'dev', status: '进行中', color: '#818cf8' },
       { id: 'ops', short: '运', name: 'ZevOps', badge: 'sre', status: '等待人工审批', color: '#f59e0b' }
     ],
     primitives: [
       { id: 'brief', title: '需求简报', meta: '已确认 · 6 条验收标准', detail: '已送达全部 4 位数字员工', accent: '#7cc5ff', progress: 0, amber: false },
-      { id: 'tasks', title: '共享任务板', meta: '2 进行中 · 3 待办 · 4 已完成', detail: '产品专家完成 T1 → 解锁 T2 / T4', accent: '#2dd4a7', progress: 58, amber: false },
+      { id: 'tasks', title: '共享任务板', meta: '2 进行中 · 3 待办 · 4 已完成', detail: '产品专家完成 T1 → 解锁 T2 / T4', accent: '#4d7cff', progress: 58, amber: false },
       { id: 'approval', title: '计划审批门禁', meta: '人工确认 · 已开启', detail: 'ZevOps 等待批准生产变更计划', accent: '#f59e0b', progress: 0, amber: true },
-      { id: 'board', title: '团队黑板', meta: '12 条帖子 · 跨员工互通', detail: 'DataCat 读取 #8–#11 · ZevDev 发帖 #12', accent: '#34d399', progress: 0, amber: false },
-      { id: 'claims', title: '文件认领', meta: '2 项活动锁定 · 零踩踏', detail: 'ZevDev 锁定 auth.ts · DataCat 锁定 q4.csv', accent: '#818cf8', progress: 0, amber: false }
+      { id: 'board', title: '团队黑板', meta: '12 条帖子 · 跨员工互通', detail: 'ZevData 读取 #8–#11 · ZevDev 发帖 #12', accent: '#34d399', progress: 0, amber: false },
+      { id: 'claims', title: '文件认领', meta: '2 项活动锁定 · 零踩踏', detail: 'ZevDev 锁定 auth.ts · ZevData 锁定 q4.csv', accent: '#818cf8', progress: 0, amber: false }
     ],
     feedTitle: '最近的数据流',
     feedSub: '团队黑板 · 任务认领 · 人工审批',
     feed: [
       { tag: '团队黑板', actor: 'ZevDev', msg: '发布了 #12 — 已同步接口契约与核心单测' },
-      { tag: '共享任务板', actor: 'DataCat', msg: '读取 #8–#11 并输出 Q4 留存归因分析' },
+      { tag: '共享任务板', actor: 'ZevData', msg: '读取 #8–#11 并输出 Q4 留存归因分析' },
       { tag: '计划审批', actor: 'ZevOps', msg: '已触发人工门禁 — 等待负责人批准' },
       { tag: '协调器', actor: 'Lead', msg: '收到 T1 & T2 完成通知 → 推进最终评审' }
     ]
@@ -268,7 +268,7 @@ function isPrimitiveHighlighted(primId: string) {
   grid-template-columns: minmax(240px, 1fr) 200px minmax(270px, 1.15fr);
   align-items: stretch;
   padding: 24px 22px;
-  background: radial-gradient(600px 260px at 50% 45%, rgba(45, 212, 167, 0.06), transparent 72%);
+  background: radial-gradient(600px 260px at 50% 45%, rgba(77, 124, 255, 0.06), transparent 72%);
 }
 
 .topo__col {
@@ -298,7 +298,7 @@ function isPrimitiveHighlighted(primId: string) {
 .topo__agent:hover,
 .topo__agent.is-active {
   border-color: var(--accent);
-  box-shadow: 0 0 0 1px rgba(45, 212, 167, 0.25), 0 10px 24px -14px var(--accent-glow);
+  box-shadow: 0 0 0 1px rgba(77, 124, 255, 0.25), 0 10px 24px -14px var(--accent-glow);
   transform: translateX(3px);
 }
 
@@ -308,7 +308,7 @@ function isPrimitiveHighlighted(primId: string) {
 
 .topo__prim.is-target {
   border-color: var(--accent);
-  background: rgba(45, 212, 167, 0.06);
+  background: rgba(77, 124, 255, 0.06);
   transform: translateX(-2px);
 }
 
@@ -407,7 +407,7 @@ function isPrimitiveHighlighted(primId: string) {
 .topo__bar-fill {
   height: 100%;
   border-radius: 999px;
-  background: linear-gradient(90deg, #2dd4a7, #7cc5ff, #2dd4a7);
+  background: linear-gradient(90deg, #4d7cff, #7cc5ff, #4d7cff);
   background-size: 200% 100%;
   animation: ioShimmer 3s linear infinite;
 }
@@ -465,8 +465,8 @@ function isPrimitiveHighlighted(primId: string) {
 }
 
 .wire__packet {
-  fill: #2dd4a7;
-  filter: drop-shadow(0 0 5px rgba(45, 212, 167, 0.8));
+  fill: #4d7cff;
+  filter: drop-shadow(0 0 5px rgba(77, 124, 255, 0.8));
 }
 
 .topo__feed {
@@ -531,13 +531,13 @@ function isPrimitiveHighlighted(primId: string) {
 
 @keyframes ioPulse {
   0% {
-    box-shadow: 0 0 0 0 rgba(45, 212, 167, 0.55);
+    box-shadow: 0 0 0 0 rgba(77, 124, 255, 0.55);
   }
   70% {
-    box-shadow: 0 0 0 7px rgba(45, 212, 167, 0);
+    box-shadow: 0 0 0 7px rgba(77, 124, 255, 0);
   }
   100% {
-    box-shadow: 0 0 0 0 rgba(45, 212, 167, 0);
+    box-shadow: 0 0 0 0 rgba(77, 124, 255, 0);
   }
 }
 

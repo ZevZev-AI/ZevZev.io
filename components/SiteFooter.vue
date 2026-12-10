@@ -14,28 +14,11 @@
 
       <div class="ft__bar">
         <div class="ft__brand">
-          <svg class="ft__mark" viewBox="0 0 120 120" role="img" aria-label="ZevZev logo">
-            <defs>
-              <linearGradient id="zzHexAiFt" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0" stop-color="#3ce9bd" />
-                <stop offset="1" stop-color="#12a07c" />
-              </linearGradient>
-            </defs>
-            <polygon
-              points="60,18 96.4,39 96.4,81 60,102 23.6,81 23.6,39"
-              fill="url(#zzHexAiFt)"
-              stroke="url(#zzHexAiFt)"
-              stroke-width="10"
-              stroke-linejoin="round"
-            />
-            <path
-              d="M43 45 H77 L43 75 H77"
-              fill="none"
-              stroke="#fff"
-              stroke-width="10.5"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            />
+          <svg class="ft__mark" viewBox="0 0 64 64" fill="none" role="img" aria-label="ZevZev logo">
+            <path d="M10 10 H41 V18 L21 38 H10 L30 18 H10 Z" fill="#F2F4F8" />
+            <path d="M54 54 H23 V46 L43 26 H54 L34 46 H54 Z" fill="#F2F4F8" />
+            <rect x="46" y="10" width="8" height="8" rx="1.5" fill="#4D7CFF" />
+            <rect x="10" y="46" width="8" height="8" rx="1.5" fill="#2EE6B8" />
           </svg>
           <span>ZevZev</span>
         </div>
