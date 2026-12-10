@@ -41,7 +41,7 @@ const copy = {
   en: {
     eyebrow: 'Flagship employee',
     title: 'Meet ZevOps, your AI SRE.',
-    lede: 'The first flagship employee ships in the box. ZevOps watches your systems and works an incident end to end — so a page at 3am gets a head start before a human even opens their laptop.',
+    lede: 'ZevOps ships out of the box alongside Helpdesk (office & support), DataCat (analytics), and ZevDev (engineering). Watch systems end to end — so a 3am alert gets triaged and prepared for human approval before anyone opens their laptop.',
     deploy: 'Deploy ZevOps →',
     caps: [
       'Triages alerts and correlates related signals',
@@ -54,7 +54,7 @@ const copy = {
   zh: {
     eyebrow: '旗舰员工',
     title: '认识 ZevOps —— 你的 AI SRE 员工。',
-    lede: '开箱即带的首位旗舰员工。ZevOps 时刻盯着你的系统，端到端地处理一次事故 —— 让凌晨三点的告警在有人打开笔记本之前就已抢先一步。',
+    lede: '开箱内置 ZevOps，同时随附 Helpdesk（办公与客服）、DataCat（数据分析）与 ZevDev（研发工程）三位基础员工。ZevOps 端到端跟进告警并在高危变更前等待人工审批。',
     deploy: '部署 ZevOps →',
     caps: [
       '告警分诊，并关联相关信号',

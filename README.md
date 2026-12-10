@@ -7,7 +7,7 @@ The official marketing site for **ZevZev** — the open-source platform for digi
 > _Kubernetes manages Containers. ZevZev manages Digital Employees._
 
 This repository is the landing site only. The ZevZev platform lives at
-[github.com/GigaValue/ZevZev](https://github.com/GigaValue/ZevZev).
+[github.com/ZevZev-AI/ZevZev](https://github.com/ZevZev-AI/ZevZev).
 
 ## Tech stack
 

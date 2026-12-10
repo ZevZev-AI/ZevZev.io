@@ -43,6 +43,8 @@
         <div class="ft__links">
           <a :href="repo" target="_blank" rel="noopener">GitHub</a>
           <span aria-hidden="true">·</span>
+          <a href="https://zevzev.ai" target="_blank" rel="noopener">{{ t.enterprise }}</a>
+          <span aria-hidden="true">·</span>
           <span>© {{ year }} GigaValue</span>
         </div>
       </div>
@@ -51,7 +53,7 @@
 </template>
 
 <script setup lang="ts">
-const repo = 'https://github.com/GigaValue/ZevZev'
+const repo = 'https://github.com/ZevZev-AI/ZevZev'
 const year = new Date().getFullYear()
 const { locale } = useLocale()
 
@@ -60,13 +62,15 @@ const copy = {
     ctaTitle: 'Create your first digital employee in minutes.',
     getStarted: 'Get Started',
     viewGithub: 'View on GitHub',
-    meta: 'Open-source · Local-first · Apache-2.0'
+    meta: 'Open-source · Local-first · Apache-2.0',
+    enterprise: 'Enterprise'
   },
   zh: {
     ctaTitle: '几分钟创建你的第一个数字员工。',
     getStarted: '开始使用',
     viewGithub: '在 GitHub 查看',
-    meta: '开源 · 本地优先 · Apache-2.0'
+    meta: '开源 · 本地优先 · Apache-2.0',
+    enterprise: '企业版'
   }
 }
 const t = computed(() => copy[locale.value])

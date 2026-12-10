@@ -53,7 +53,7 @@
 </template>
 
 <script setup lang="ts">
-const repo = 'https://github.com/GigaValue/ZevZev'
+const repo = 'https://github.com/ZevZev-AI/ZevZev'
 const { locale } = useLocale()
 
 const copy = {
@@ -62,7 +62,7 @@ const copy = {
     titlePrefix: 'The open-source platform for',
     titleAccent: 'digital employees',
     titleSuffix: '',
-    sub: 'Build, train, deploy, and operate AI employees. ZevZev turns an AI worker into a deployable, governable, testable software unit — <strong>Employee&nbsp;as&nbsp;Code</strong> for the AI workforce era.',
+    sub: 'Build, orchestrate, evaluate, and operate AI employees. Pair <strong>ZevZev Studio</strong> (desktop &amp; web workspace for office and engineering teams) with <strong>Employee&nbsp;as&nbsp;Code</strong> (<span class="mono">zevzev.io/v1</span>) for a portable, auditable digital workforce.',
     getStarted: 'Get Started',
     star: 'Star on GitHub',
     analogyMid: 'manages Containers.',
@@ -73,7 +73,7 @@ const copy = {
     titlePrefix: '开源',
     titleAccent: '数字员工',
     titleSuffix: '平台',
-    sub: '创建、训练、部署和运营 AI 员工。ZevZev 将 AI 工作者变成可部署、可治理、可测试的软件单元 —— AI 劳动力时代的<strong>员工即代码（Employee&nbsp;as&nbsp;Code）</strong>。',
+    sub: '创建、编排、评估和运营 AI 员工。将面向办公与研发双模式的 <strong>ZevZev Studio</strong> 工作台与<strong>员工即代码（<span class="mono">zevzev.io/v1</span>）</strong>结合，打造可移植、可审批、可测试的数字劳动力。',
     getStarted: '开始使用',
     star: '在 GitHub 加星',
     analogyMid: '管理容器，',

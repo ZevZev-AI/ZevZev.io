@@ -42,32 +42,32 @@ const icons = [
 const copy = {
   en: {
     eyebrow: 'The platform',
-    title: 'Everything you need to run a digital workforce.',
-    lede: 'A local-first control plane and a composable set of modules — from the CLI in your terminal to the evaluation harness that decides whether an employee can be trusted with a role.',
+    title: 'Everything you need to build and orchestrate digital employees.',
+    lede: 'A decoupled, local-first open core — pairing ZevZev Studio for everyday office and engineering work with declarative Employee-as-Code specs, dual runtimes, and evaluation.',
     items: [
-      { title: 'Zev CLI', tag: '$ zev', desc: 'A terminal-native workflow that feels like kubectl and docker. Deploy, inspect, and evaluate employees without leaving your shell.' },
-      { title: 'Zev Daemon', tag: 'control plane', desc: 'A local control plane that schedules employees, reconciles desired state, and keeps your workforce running on your own machine.' },
-      { title: 'Employee Registry', tag: 'versioned', desc: 'Store, version, and share employee manifests. Pull a proven employee the way you pull a container image.' },
-      { title: 'Runtime Adapters', tag: 'runtime-neutral', desc: 'Run the same employee on Hermes, the OpenAI Agent SDK, LangGraph, or CrewAI. The runtime is a pluggable detail, never a lock-in.' },
-      { title: 'Skill System', tag: 'skills > prompts', desc: 'Package capabilities into reusable, testable skills. Compose them onto any employee instead of hand-tuning fragile prompts.' },
-      { title: 'Tool Gateway', tag: 'governed access', desc: 'A broker for credentialed tool access. Employees request capabilities; the gateway enforces scopes, secrets, and audit — by design.' },
-      { title: 'Memory System', tag: '4 tiers', desc: 'Short-term, working, long-term, and experience memory — so employees recall context, learn from outcomes, and get better with tenure.' },
-      { title: 'Evaluation Framework', tag: 'evaluation first', desc: 'Score an employee against its role before it ships. Answers the only question that matters: can this employee be trusted for this job?' }
+      { title: 'ZevZev Studio', tag: 'office + dev', desc: 'Desktop & web workbench with clean Office Folders for business teams and isolated Git Worktrees + PTY terminals for engineers.' },
+      { title: 'Multi-Employee Missions', tag: 'orchestration', desc: 'Dispatch multiple digital employees in parallel toward a shared goal, with live streaming progress and human-in-the-loop approval gates.' },
+      { title: 'Dual Runtimes', tag: 'API + CLI', desc: 'Run OpenAI-compatible Model APIs (OpenAI, DeepSeek, Ollama, gateways) alongside CLI coding agents under one portable manifest.' },
+      { title: 'Zev CLI & Daemon', tag: '$ zev', desc: 'A decoupled local daemon and terminal-native CLI that holds workspace state, schedules employees, and keeps long runs alive.' },
+      { title: 'Employee Registry', tag: 'zevzev.io/v1', desc: 'Store, version, and share declarative employee.yaml manifests — edit visually in Studio or review in Git pull requests.' },
+      { title: 'Skill System', tag: 'skills > prompts', desc: 'Package capabilities into reusable, testable skills and compose them onto any employee instead of maintaining fragile prompts.' },
+      { title: 'Tool & Credential Gateway', tag: 'governed access', desc: 'Brokered access to MCP tools, internal APIs, and credentials with scoped permissions and full audit trails by design.' },
+      { title: 'Evaluation Framework', tag: 'evaluation first', desc: 'Score an employee against its role before rollout. Answers the only question that matters: can this employee be trusted for this job?' }
     ]
   },
   zh: {
-    eyebrow: '平台',
-    title: '运营数字劳动力所需的一切。',
-    lede: '一个本地优先的控制平面，加上一套可组合的模块 —— 从你终端里的命令行，到那套决定「能否把某个角色托付给一名员工」的评估框架。',
+    eyebrow: '平台能力',
+    title: '构建与编排数字劳动力所需的一切。',
+    lede: '控制面与执行面彻底解耦的本地优先开源核心 —— 兼顾全员日常使用的 ZevZev Studio、声明式员工规范、双执行引擎与评估体系。',
     items: [
-      { title: 'Zev CLI 命令行', tag: '$ zev', desc: '一套终端原生的工作流，用起来就像 kubectl 和 docker。无需离开 shell，即可部署、检查和评估员工。' },
-      { title: 'Zev 守护进程', tag: '控制平面', desc: '一个本地控制平面，负责调度员工、协调期望状态，并让你的劳动力在自己的机器上持续运行。' },
-      { title: '员工注册中心', tag: '版本化', desc: '存储、版本化并共享员工清单。像拉取容器镜像一样拉取一名久经考验的员工。' },
-      { title: '运行时适配器', tag: '运行时中立', desc: '同一名员工可运行在 Hermes、OpenAI Agent SDK、LangGraph 或 CrewAI 上。运行时是可插拔的细节，绝非锁定。' },
-      { title: '技能系统', tag: '技能 > 提示词', desc: '把能力打包成可复用、可测试的技能。将它们组合到任意员工上，而不是手工调校脆弱的提示词。' },
-      { title: '工具网关', tag: '受治理访问', desc: '受凭据管控的工具访问代理。员工申请能力，网关按设计强制执行作用域、密钥与审计。' },
-      { title: '记忆系统', tag: '四层记忆', desc: '短期、工作、长期与经验记忆 —— 让员工记住上下文、从结果中学习，并随着资历越做越好。' },
-      { title: '评估框架', tag: '评估优先', desc: '在员工上线前对照其角色打分。回答唯一重要的问题：这名员工能否被托付这份工作？' }
+      { title: 'ZevZev Studio 工作台', tag: '办公 + 研发', desc: 'Web 与桌面端工作台：业务团队使用清爽的「办公目录空间」，研发按仓库解锁隔离 Git Worktree 与内置 PTY 终端。' },
+      { title: '多员工并行编排 (Missions)', tag: '智能体编排', desc: '围绕共同目标并行派发多位数字员工协同执行，实时流式追踪进度，并在高危步骤自动触发人工审批门禁。' },
+      { title: '双执行引擎', tag: 'API + CLI', desc: '一套 Employee 清单同时驱动 OpenAI 兼容大模型 API（云端模型、Ollama、统一网关）与研发 CLI Agent，告别厂商锁定。' },
+      { title: 'Zev CLI 与本地守护进程', tag: '$ zev', desc: '独立本地守护进程 + 终端原生工作流，持久托管工作区状态与后台任务，关闭界面不中断数字员工执行。' },
+      { title: '员工注册中心', tag: 'zevzev.io/v1', desc: '统一版本化管理声明式 employee.yaml 清单 —— 既可在 Studio 可视化编辑，也能像代码一样在 Git 中评审流转。' },
+      { title: '技能系统', tag: '技能 > 提示词', desc: '将业务与工程能力封装为可复用、可测试的技能包，按需装配到不同岗位员工，替代脆弱的手工提示词。' },
+      { title: '工具与凭据网关', tag: '受治理访问', desc: '统一代理 MCP 工具、内部 API 与账号凭据，按作用域授权并留痕审计，凭据绝不硬编码进提示词。' },
+      { title: '评估框架', tag: '评估优先', desc: '上线前对照岗位评估集打分，变更前自动跑回归，用量化结果判断这名数字员工能否胜任生产任务。' }
     ]
   }
 }

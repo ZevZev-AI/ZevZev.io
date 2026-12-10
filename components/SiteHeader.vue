@@ -68,7 +68,7 @@
 </template>
 
 <script setup lang="ts">
-const repo = 'https://github.com/GigaValue/ZevZev'
+const repo = 'https://github.com/ZevZev-AI/ZevZev'
 const { locale, setLocale } = useLocale()
 
 const copy = {

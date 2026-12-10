@@ -41,7 +41,7 @@ const copy = {
       {
         key: 'spec.runtime',
         title: 'How it thinks',
-        desc: 'A runtime-neutral binding to Hermes, the OpenAI Agent SDK, LangGraph, or CrewAI, plus the underlying model. Swap it without rewriting the employee.'
+        desc: 'A runtime-neutral binding across OpenAI-compatible Model APIs (cloud, Ollama, gateways), CLI coding agents, and Agent SDKs. Swap runtimes without rewriting the employee.'
       },
       {
         key: 'spec.skills',
@@ -78,7 +78,7 @@ const copy = {
       {
         key: 'spec.runtime',
         title: '如何思考',
-        desc: '与 Hermes、OpenAI Agent SDK、LangGraph 或 CrewAI 的运行时中立绑定，外加底层模型。可随意替换，无需重写员工。'
+        desc: '运行时中立绑定：支持 OpenAI 兼容大模型 API（云端模型、本地 Ollama、统一网关）、研发 CLI Agent 与各类 Agent SDK，随时切换而不必重写员工定义。'
       },
       {
         key: 'spec.skills',

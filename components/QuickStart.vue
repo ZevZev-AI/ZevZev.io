@@ -34,13 +34,13 @@ const copy = {
     eyebrow: 'Quick start',
     title: 'From zero to a running employee in three commands.',
     lede: 'Install the CLI, deploy the bundled example, and evaluate it. If you know <span class="mono">kubectl</span>, you already know ZevZev.',
-    foot: '<span class="mono">zev</span> is local-first — everything above runs on your own machine, no account required.'
+    foot: '<span class="mono">zev</span> is local-first — run via CLI or launch <strong>ZevZev Studio</strong> visually with zero terminal required. Need team Mac pools &amp; shared credentials? See <a href="https://zevzev.ai" target="_blank" rel="noopener" style="color:var(--accent)">zevzev.ai</a>.'
   },
   zh: {
     eyebrow: '快速开始',
     title: '三条命令，从零到一个运行中的数字员工。',
     lede: '安装命令行、部署内置示例，然后评估它。只要你会 <span class="mono">kubectl</span>，你就已经会用 ZevZev。',
-    foot: '<span class="mono">zev</span> 本地优先 —— 以上一切都运行在你自己的机器上，无需账户。'
+    foot: '<span class="mono">zev</span> 本地优先 —— 可用 CLI 部署，也可直接打开可视化 <strong>ZevZev Studio</strong> 零命令行使用。需要团队共享 Mac 池与统一凭据管理？了解企业版 <a href="https://zevzev.ai" target="_blank" rel="noopener" style="color:var(--accent)">zevzev.ai</a>。'
   }
 }
 const t = computed(() => copy[locale.value])
