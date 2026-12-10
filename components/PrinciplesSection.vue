@@ -1,17 +1,22 @@
 <template>
-  <section id="principles" class="section section--surface">
+  <section id="principles" class="section section--elev">
     <div class="container">
-      <span class="eyebrow">// {{ t.eyebrow }}</span>
-      <h2 class="section-title">{{ t.title }}</h2>
-      <p class="section-lede">{{ t.lede }}</p>
-
-      <div class="prin__grid">
-        <div v-for="(p, idx) in t.principles" :key="p.name" class="prin">
-          <span class="prin__idx mono">0{{ idx + 1 }}</span>
-          <h3 class="prin__name">{{ p.name }}</h3>
-          <p class="prin__desc">{{ p.desc }}</p>
+      <div class="prin__head">
+        <div>
+          <span class="eyebrow">{{ t.eyebrow }}</span>
+          <h2 class="section-title">{{ t.title }}</h2>
         </div>
+        <p class="section-lede">{{ t.lede }}</p>
       </div>
+
+      <!-- Swiss Architectural 5-Row Manifesto -->
+      <ol class="manifesto">
+        <li v-for="(p, idx) in t.principles" :key="p.name" class="manifesto__row">
+          <span class="manifesto__idx mono">0{{ idx + 1 }}</span>
+          <h3 class="manifesto__name">{{ p.name }}</h3>
+          <p class="manifesto__desc">{{ p.desc }}</p>
+        </li>
+      </ol>
     </div>
   </section>
 </template>
@@ -21,27 +26,57 @@ const { locale } = useLocale()
 
 const copy = {
   en: {
-    eyebrow: 'Principles · Intelligent Organization',
-    title: 'Built for AI-native, Intelligent Organizations.',
-    lede: 'Five design principles shape every decision in ZevZev — turning isolated agents into a coherent, governable digital organization alongside your human team.',
+    eyebrow: 'Engineering Manifesto · Intelligent Organization',
+    title: 'Five architectural invariants.',
+    lede: 'Every layer of ZevZev obeys five non-negotiable engineering principles — turning isolated AI tools into a coherent, accountable digital organization.',
     principles: [
-      { name: 'Local First', desc: 'Your workforce runs on your machine and your infrastructure. No mandatory cloud, no lock-in.' },
-      { name: 'Runtime Neutral', desc: 'Hermes, OpenAI Agent SDK, LangGraph, CrewAI — the runtime is a swappable adapter, not a dependency.' },
-      { name: 'Evaluation First', desc: 'Nothing is trusted until it is scored. Evaluation gates every deploy and every promotion.' },
-      { name: 'Skills Over Prompts', desc: 'Capabilities are packaged, tested, and reused — not buried in brittle, copy-pasted prompt strings.' },
-      { name: 'Governance By Design', desc: 'Permissions, approval gates, and audited tool access are built in from the first line of the manifest.' }
+      {
+        name: 'Local First',
+        desc: 'Your workforce runs on your machine and your infrastructure. Zero mandatory cloud lock-in; scale cleanly to shared node pools only when your team is ready.'
+      },
+      {
+        name: 'Runtime Neutral',
+        desc: 'OpenAI-compatible APIs, local Ollama, CLI coding agents, or Agent SDKs — the execution runtime is a swappable adapter, never a structural dependency.'
+      },
+      {
+        name: 'Evaluation First',
+        desc: 'Nothing earns production authority until it is quantitatively scored. Role benchmarks gate every deploy and every model upgrade.'
+      },
+      {
+        name: 'Skills Over Prompts',
+        desc: 'Institutional know-how is packaged into versioned, testable skill modules — never buried in brittle, copy-pasted prompt strings.'
+      },
+      {
+        name: 'Governance By Design',
+        desc: 'Scoped tool gateways, human-in-the-loop approval gates, and immutable audit trails are declared from line one of every Employee manifest.'
+      }
     ]
   },
   zh: {
-    eyebrow: '设计原则 · 智能组织',
-    title: '面向智能组织的底层工程主张。',
-    lede: '五条核心原则贯穿 ZevZev 的每一层设计 —— 把零散的 AI 助手组织成与人类团队共生演进、可治理、可评估的智能组织。',
+    eyebrow: '底层工程主张 · 智能组织',
+    title: '五条不可妥协的架构铁律。',
+    lede: '五条工程原则贯穿 ZevZev 的每一层设计 —— 把零散不可控的 AI 工具，重塑为与人类团队共生演进、可治理、可审计的智能组织。',
     principles: [
-      { name: '本地优先', desc: '你的劳动力运行在你自己的机器与基础设施上。不强制上云，不锁定。' },
-      { name: '运行时中立', desc: 'Hermes、OpenAI Agent SDK、LangGraph、CrewAI —— 运行时是可替换的适配器，而非依赖。' },
-      { name: '评估优先', desc: '未经打分，绝不信任。评估为每一次部署与每一次晋升把关。' },
-      { name: '技能胜于提示词', desc: '能力被打包、测试并复用 —— 而不是埋没在脆弱、复制粘贴的提示词字符串里。' },
-      { name: '治理内建', desc: '权限、审批关卡与受审计的工具访问，从清单的第一行起就内建其中。' }
+      {
+        name: '本地优先（Local First）',
+        desc: '数字劳动力默认运行在你自己的机器与基础设施上，零云端强制锁定；待团队扩展时再无缝接入共享异构节点池。'
+      },
+      {
+        name: '运行时中立（Runtime Neutral）',
+        desc: 'OpenAI 兼容 API、本地 Ollama、研发 CLI Agent 或各类 Agent SDK —— 运行时只是可替换的适配器，而非结构性绑定。'
+      },
+      {
+        name: '评估优先（Evaluation First）',
+        desc: '未经量化打分，绝不授予生产权限。岗位评估集为每一次部署、升级与晋升把关。'
+      },
+      {
+        name: '技能胜于提示词（Skills > Prompts）',
+        desc: '组织经验沉淀为可版本化、可测试、可复用的技能模块，彻底告别脆弱的复制粘贴提示词。'
+      },
+      {
+        name: '治理内建（Governance by Design）',
+        desc: '最小权限工具网关、人工审批门禁与不可篡改审计轨迹，从每份 Employee 清单的第一行起即内建其中。'
+      }
     ]
   }
 }
@@ -49,50 +84,57 @@ const t = computed(() => copy[locale.value])
 </script>
 
 <style scoped>
-.section--surface {
-  background: linear-gradient(180deg, var(--bg), var(--bg-elev) 60%, var(--bg));
-  border-top: 1px solid var(--border-soft);
-  border-bottom: 1px solid var(--border-soft);
-}
-.prin__grid {
-  margin-top: 46px;
+.prin__head {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 16px;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 44px;
+  align-items: end;
+  margin-bottom: 44px;
 }
-.prin {
-  background: var(--surface);
-  border: 1px solid var(--border-soft);
-  border-radius: var(--radius);
-  padding: 22px;
-  transition: border-color 0.18s ease, transform 0.18s ease;
+.manifesto {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--border);
 }
-.prin:hover {
-  border-color: var(--border);
-  transform: translateY(-2px);
+.manifesto__row {
+  display: grid;
+  grid-template-columns: 64px minmax(200px, 280px) 1fr;
+  gap: 24px;
+  align-items: baseline;
+  padding: 24px 8px;
+  border-bottom: 1px solid var(--border-soft);
+  transition: background 150ms ease;
 }
-.prin__idx {
-  font-family: var(--font-mono);
+.manifesto__row:hover {
+  background: rgba(255, 255, 255, 0.02);
+}
+.manifesto__idx {
   font-size: 13px;
+  font-weight: 600;
   color: var(--accent);
 }
-.prin__name {
-  font-size: 1.02rem;
-  font-weight: 600;
-  margin: 14px 0 8px;
+.manifesto__name {
+  font-size: 1.08rem;
+  font-weight: 650;
+  letter-spacing: -0.02em;
 }
-.prin__desc {
+.manifesto__desc {
   color: var(--text-dim);
-  font-size: 0.9rem;
+  font-size: 0.94rem;
+  line-height: 1.65;
 }
-@media (max-width: 1000px) {
-  .prin__grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-@media (max-width: 540px) {
-  .prin__grid {
+@media (max-width: 820px) {
+  .prin__head {
     grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .manifesto__row {
+    grid-template-columns: 42px 1fr;
+    gap: 8px 16px;
+  }
+  .manifesto__desc {
+    grid-column: 2;
   }
 }
 </style>

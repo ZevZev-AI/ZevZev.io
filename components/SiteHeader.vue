@@ -2,14 +2,14 @@
   <header class="hd">
     <div class="container hd__inner">
       <a href="#top" class="hd__brand" aria-label="ZevZev home">
-        <svg class="hd__mark" viewBox="0 0 64 64" fill="none" role="img" aria-label="ZevZev logo">
+        <svg class="hd__mark" viewBox="0 0 64 64" fill="none" role="img" aria-label="ZevZev">
           <path d="M10 10 H41 V18 L21 38 H10 L30 18 H10 Z" fill="#F2F4F8" />
           <path d="M54 54 H23 V46 L43 26 H54 L34 46 H54 Z" fill="#F2F4F8" />
           <rect x="46" y="10" width="8" height="8" rx="1.5" fill="#4D7CFF" />
           <rect x="10" y="46" width="8" height="8" rx="1.5" fill="#2EE6B8" />
         </svg>
         <span class="hd__name">ZevZev</span>
-        <span class="hd__tag">v1</span>
+        <span class="hd__tag mono">zevzev.io/v1</span>
       </a>
 
       <nav class="hd__nav" aria-label="Primary">
@@ -31,7 +31,6 @@
           >
             EN
           </button>
-          <span class="hd__lang-sep" aria-hidden="true">|</span>
           <button
             type="button"
             :class="{ 'is-active': locale === 'zh' }"
@@ -41,11 +40,13 @@
             中文
           </button>
         </div>
-        <a class="hd__gh" :href="repo" target="_blank" rel="noopener">
+
+        <a class="hd__gh" :href="repo" target="_blank" rel="noopener" aria-label="GitHub">
           <IconGithub />
           <span>GitHub</span>
         </a>
-        <a class="btn btn--primary hd__cta" href="#quickstart">{{ t.getStarted }}</a>
+
+        <a class="btn btn--primary btn--sm" href="#quickstart">{{ t.getStarted }}</a>
       </div>
     </div>
   </header>
@@ -57,17 +58,17 @@ const { locale, setLocale } = useLocale()
 
 const copy = {
   en: {
-    concept: 'Concept',
-    team: 'Team Room',
-    modules: 'Modules',
+    concept: 'Spec v1',
+    team: 'Topology',
+    modules: 'Platform',
     lifecycle: 'Lifecycle',
     quickstart: 'Quick Start',
     getStarted: 'Get Started'
   },
   zh: {
-    concept: '概念',
-    team: '团队协作',
-    modules: '模块',
+    concept: '规范 v1',
+    team: '协同拓扑',
+    modules: '平台能力',
     lifecycle: '生命周期',
     quickstart: '快速开始',
     getStarted: '开始使用'
@@ -81,43 +82,52 @@ const t = computed(() => copy[locale.value])
   position: sticky;
   top: 0;
   z-index: 50;
-  background: rgba(10, 10, 11, 0.72);
-  backdrop-filter: saturate(180%) blur(14px);
+  background: rgba(9, 11, 16, 0.82);
+  backdrop-filter: saturate(160%) blur(16px);
   border-bottom: 1px solid var(--border-soft);
 }
 .hd__inner {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  height: 62px;
+  gap: 16px;
+  height: 64px;
 }
 .hd__brand {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 9px;
-  font-weight: 650;
-  font-size: 1.05rem;
-  letter-spacing: -0.02em;
+  gap: 10px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.08rem;
+  letter-spacing: -0.03em;
 }
 .hd__mark {
   display: block;
-  width: 28px;
-  height: 28px;
+  width: 26px;
+  height: 26px;
   flex-shrink: 0;
 }
 .hd__tag {
-  font-family: var(--font-mono);
   font-size: 11px;
-  color: var(--text-faint);
-  border: 1px solid var(--border);
+  font-weight: 500;
+  color: #8dabff;
+  background: var(--accent-dim);
+  border: 1px solid var(--accent-border);
   border-radius: 5px;
-  padding: 1px 5px;
+  padding: 2px 7px;
+  letter-spacing: 0.01em;
 }
 .hd__nav {
   display: flex;
-  gap: 26px;
-  font-size: 0.92rem;
+  align-items: center;
+  gap: 24px;
+  font-size: 0.88rem;
+  font-weight: 500;
   color: var(--text-dim);
+}
+.hd__nav a {
+  transition: color 140ms ease;
 }
 .hd__nav a:hover {
   color: var(--text);
@@ -125,49 +135,54 @@ const t = computed(() => copy[locale.value])
 .hd__actions {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 12px;
 }
 .hd__lang {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  padding: 2px;
   font-family: var(--font-mono);
-  font-size: 12.5px;
+  font-size: 11.5px;
 }
 .hd__lang button {
-  background: none;
+  background: transparent;
   border: none;
-  padding: 2px 3px;
+  padding: 4px 8px;
+  border-radius: 5px;
   cursor: pointer;
   color: var(--text-faint);
   font-family: inherit;
   font-size: inherit;
-  transition: color 0.15s ease;
+  font-weight: 600;
+  transition: color 140ms ease, background 140ms ease;
 }
 .hd__lang button:hover {
   color: var(--text-dim);
 }
 .hd__lang button.is-active {
-  color: var(--accent);
-}
-.hd__lang-sep {
-  color: var(--border);
+  background: var(--bg-elev-2);
+  color: var(--text);
 }
 .hd__gh {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  font-size: 0.92rem;
+  gap: 6px;
+  font-size: 0.88rem;
+  font-weight: 500;
   color: var(--text-dim);
+  transition: color 140ms ease;
 }
 .hd__gh:hover {
   color: var(--text);
 }
 .hd__gh :deep(svg) {
-  width: 18px;
-  height: 18px;
+  width: 17px;
+  height: 17px;
 }
-@media (max-width: 860px) {
+@media (max-width: 920px) {
   .hd__nav {
     display: none;
   }

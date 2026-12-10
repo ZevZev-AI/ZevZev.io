@@ -3,7 +3,7 @@
     <div class="container">
       <div class="topo__head">
         <div>
-          <span class="eyebrow">// {{ t.eyebrow }}</span>
+          <span class="eyebrow">{{ t.eyebrow }}</span>
           <h2 class="section-title">{{ t.title }}</h2>
         </div>
         <p class="section-lede">{{ t.lede }}</p>
@@ -51,7 +51,7 @@
               <defs>
                 <linearGradient id="wireGradIo" x1="0%" y1="0%" x2="100%" y2="0%">
                   <stop offset="0%" stop-color="#4d7cff" />
-                  <stop offset="100%" stop-color="#7cc5ff" />
+                  <stop offset="100%" stop-color="#2ee6b8" />
                 </linearGradient>
               </defs>
               <g
@@ -143,7 +143,7 @@ const copy = {
     crumb: 'workspace · q4-launch · live',
     hint: 'Hover an employee to trace active flows',
     agents: [
-      { id: 'coord', short: 'C', name: 'Coordinator', badge: 'lead', status: 'Orchestrating', color: '#4d7cff' },
+      { id: 'coord', short: 'L', name: 'ZevLead · Coordinator', badge: 'lead', status: 'Orchestrating', color: '#4d7cff' },
       { id: 'prod-a', short: 'P', name: 'Product · Model A', badge: 'office', status: 'Running', color: '#38bdf8' },
       { id: 'data', short: 'D', name: 'ZevData', badge: 'data', status: 'Running', color: '#34d399' },
       { id: 'dev', short: 'Z', name: 'ZevDev', badge: 'dev', status: 'Running', color: '#818cf8' },
@@ -173,7 +173,7 @@ const copy = {
     crumb: 'workspace · q4-launch · 实时',
     hint: '悬停左侧员工高亮数据流路径',
     agents: [
-      { id: 'coord', short: '协', name: '协调器 (Lead)', badge: 'lead', status: '正在调度', color: '#4d7cff' },
+      { id: 'coord', short: '领', name: 'ZevLead · 编排协调', badge: 'lead', status: '正在调度', color: '#4d7cff' },
       { id: 'prod-a', short: '产', name: '产品专家 · Model A', badge: 'office', status: '进行中', color: '#38bdf8' },
       { id: 'data', short: '数', name: 'ZevData', badge: 'data', status: '进行中', color: '#34d399' },
       { id: 'dev', short: '研', name: 'ZevDev', badge: 'dev', status: '进行中', color: '#818cf8' },
@@ -249,7 +249,7 @@ function isPrimitiveHighlighted(primId: string) {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: var(--accent);
+  background: var(--live);
   animation: ioPulse 2s infinite;
 }
 
@@ -316,7 +316,7 @@ function isPrimitiveHighlighted(primId: string) {
   width: 32px;
   height: 32px;
   border-radius: 8px;
-  color: #081210;
+  color: #ffffff;
   font-weight: 700;
   font-size: 0.85rem;
   display: grid;
@@ -531,13 +531,13 @@ function isPrimitiveHighlighted(primId: string) {
 
 @keyframes ioPulse {
   0% {
-    box-shadow: 0 0 0 0 rgba(77, 124, 255, 0.55);
+    box-shadow: 0 0 0 0 rgba(46, 230, 184, 0.55);
   }
   70% {
-    box-shadow: 0 0 0 7px rgba(77, 124, 255, 0);
+    box-shadow: 0 0 0 7px rgba(46, 230, 184, 0);
   }
   100% {
-    box-shadow: 0 0 0 0 rgba(77, 124, 255, 0);
+    box-shadow: 0 0 0 0 rgba(46, 230, 184, 0);
   }
 }
 

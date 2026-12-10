@@ -3,22 +3,25 @@
     <div class="container">
       <div class="concept__head">
         <div>
-          <span class="eyebrow">// {{ t.eyebrow }}</span>
+          <span class="eyebrow">{{ t.eyebrow }}</span>
           <h2 class="section-title">{{ t.title }}</h2>
         </div>
         <p class="section-lede" v-html="t.lede" />
       </div>
 
-      <div class="concept__anatomy">
-        <div
-          v-for="part in t.parts"
+      <div class="matrix">
+        <article
+          v-for="(part, idx) in t.parts"
           :key="part.key"
-          class="anatomy__card"
+          class="matrix__cell"
         >
-          <div class="anatomy__key mono">{{ part.key }}</div>
-          <div class="anatomy__title">{{ part.title }}</div>
-          <p class="anatomy__desc">{{ part.desc }}</p>
-        </div>
+          <div class="matrix__top">
+            <span class="matrix__key mono" :class="`matrix__key--${part.tone}`">{{ part.key }}</span>
+            <span class="matrix__idx mono">0{{ idx + 1 }}</span>
+          </div>
+          <h3 class="matrix__title">{{ part.title }}</h3>
+          <p class="matrix__desc">{{ part.desc }}</p>
+        </article>
       </div>
     </div>
   </section>
@@ -29,76 +32,88 @@ const { locale } = useLocale()
 
 const copy = {
   en: {
-    eyebrow: 'Employee as Code',
+    eyebrow: 'Employee as Code · zevzev.io/v1',
     title: 'An AI employee is a deployable, governable, testable unit.',
-    lede: 'Just like a Kubernetes <span class="mono">Deployment</span> describes a workload, a ZevZev <span class="mono">Employee</span> manifest declares who the worker is, how it thinks, what it can do, and what it is allowed to do — versioned in Git, reviewed in pull requests, and rolled out with confidence.',
+    lede: 'Just like a Kubernetes <span class="mono">Deployment</span> declares a workload, a ZevZev <span class="mono">Employee</span> manifest defines identity, runtime, skills, tools, and approval gates — versioned in Git, reviewed in PRs, and promoted only after passing evals.',
     parts: [
       {
         key: 'spec.role',
+        tone: 'brand',
         title: 'Identity & mission',
-        desc: 'The job title and the mission the employee is accountable for — the north star that guides every decision it makes.'
+        desc: 'Job title and accountable mission — the north star anchoring every autonomous decision.'
       },
       {
         key: 'spec.runtime',
-        title: 'How it thinks',
-        desc: 'A runtime-neutral binding across OpenAI-compatible Model APIs (cloud, Ollama, gateways), CLI coding agents, and Agent SDKs. Swap runtimes without rewriting the employee.'
+        tone: 'brand',
+        title: 'Runtime neutral',
+        desc: 'Bind to OpenAI-compatible APIs (cloud, gateways, local Ollama), CLI coding agents, or Agent SDKs without rewriting the employee.'
       },
       {
         key: 'spec.skills',
-        title: 'What it knows',
-        desc: 'Reusable capability packages composed onto the employee. Skills over prompts — trained, shareable, and independently versioned.'
+        tone: 'live',
+        title: 'Skills over prompts',
+        desc: 'Compose reusable, independently versioned and testable capability packages instead of fragile prompt strings.'
       },
       {
         key: 'spec.tools',
-        title: 'What it can touch',
-        desc: 'Governed access to external systems through the Tool Gateway, so credentials are brokered — never baked into a prompt.'
+        tone: 'brand',
+        title: 'Brokered Tool Gateway',
+        desc: 'Governed access to MCP tools and internal systems. Credentials are brokered by the gateway — never embedded in prompts.'
       },
       {
         key: 'spec.permission',
-        title: 'What it may do',
-        desc: 'Governance by design: authority levels and human-approval gates for sensitive actions like production changes or external messages.'
+        tone: 'gate',
+        title: 'Governance by design',
+        desc: 'Explicit authority tiers and human-in-the-loop approval gates for production changes, merges, and external messages.'
       },
       {
         key: 'kind: Employee',
-        title: 'One portable file',
-        desc: 'Everything above lives in a single declarative manifest you can diff, test, and deploy — the contract between humans and a digital worker.'
+        tone: 'live',
+        title: 'One portable contract',
+        desc: 'Diffable, testable, and portable across local Studio, CLI daemons, and enterprise shared node pools.'
       }
     ]
   },
   zh: {
-    eyebrow: '员工即代码',
-    title: 'AI 员工是一个可部署、可治理、可测试的单元。',
-    lede: '正如 Kubernetes 的 <span class="mono">Deployment</span> 描述一个工作负载，ZevZev 的 <span class="mono">Employee</span> 清单声明了这名员工是谁、如何思考、能做什么、以及被允许做什么 —— 在 Git 中版本化、在 Pull Request 中评审，并可放心地上线。',
+    eyebrow: '员工即代码 · zevzev.io/v1',
+    title: 'AI 员工是一个可部署、可治理、可测试的软件单元。',
+    lede: '正如 Kubernetes 的 <span class="mono">Deployment</span> 声明工作负载，ZevZev 的 <span class="mono">Employee</span> 清单完整声明岗位职责、运行时、技能、工具与审批门禁 —— 在 Git 中版本化评审，通过评估门禁后上线。',
     parts: [
       {
         key: 'spec.role',
+        tone: 'brand',
         title: '身份与使命',
-        desc: '员工的职位头衔，以及它所负责的使命 —— 指引它每一个决策的北极星。'
+        desc: '明确岗位头衔与端到端职责使命，为每一次自主决策提供清晰边界与目标。'
       },
       {
         key: 'spec.runtime',
-        title: '如何思考',
-        desc: '运行时中立绑定：支持 OpenAI 兼容大模型 API（云端模型、本地 Ollama、统一网关）、研发 CLI Agent 与各类 Agent SDK，随时切换而不必重写员工定义。'
+        tone: 'brand',
+        title: '运行时中立',
+        desc: '统一适配 OpenAI 兼容模型 API（云端、统一网关、本地 Ollama）、研发 CLI Agent 与各类 Agent SDK，随时切换无需重写员工。'
       },
       {
         key: 'spec.skills',
-        title: '它懂什么',
-        desc: '可复用的能力包，组合到员工之上。技能胜于提示词 —— 经过训练、可共享、可独立版本化。'
+        tone: 'live',
+        title: '技能胜于提示词',
+        desc: '将专家 SOP 沉淀为可复用、可测试、可独立版本化的技能包，彻底告别脆弱的复制粘贴提示词。'
       },
       {
         key: 'spec.tools',
-        title: '它能触达什么',
-        desc: '通过工具网关对外部系统进行受治理的访问，凭据由网关代管 —— 绝不写死在提示词里。'
+        tone: 'brand',
+        title: '受治理的工具网关',
+        desc: '通过 Tool Gateway 代理访问 MCP 工具与内部系统，凭据隔离代管，绝不写死在提示词里。'
       },
       {
         key: 'spec.permission',
-        title: '它可以做什么',
-        desc: '治理内建：为生产变更、对外消息等敏感操作设置权限级别与人工审批关卡。'
+        tone: 'gate',
+        title: '治理内建于清单',
+        desc: '从第一行起即声明权限等级，在生产变更、主干合并与对外发送前自动触发人工审批门禁。'
       },
       {
         key: 'kind: Employee',
-        title: '一个可移植的文件',
-        desc: '以上的一切都存放在一份声明式清单里，可以 diff、测试和部署 —— 这是人类与数字员工之间的契约。'
+        tone: 'live',
+        title: '一份可移植的组织契约',
+        desc: '可在个人本机 Studio、CLI 守护进程与企业共享异构节点池之间无缝迁移运行。'
       }
     ]
   }
@@ -109,57 +124,83 @@ const t = computed(() => copy[locale.value])
 <style scoped>
 .concept__head {
   display: grid;
-  grid-template-columns: 1.1fr 1fr;
-  gap: 40px;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 44px;
   align-items: end;
   margin-bottom: 52px;
 }
-.mono {
-  font-family: var(--font-mono);
-  color: var(--accent);
+.concept__head :deep(.mono) {
+  color: #8dabff;
   font-size: 0.92em;
 }
-.concept__anatomy {
+
+/* Swiss 1px Border-Collapsed Matrix */
+.matrix {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 16px;
-}
-.anatomy__card {
-  background: var(--surface);
-  border: 1px solid var(--border-soft);
+  border: 1px solid var(--border);
   border-radius: var(--radius);
-  padding: 22px;
-  transition: border-color 0.18s ease, transform 0.18s ease;
+  overflow: hidden;
+  background: var(--border-soft);
+  gap: 1px;
 }
-.anatomy__card:hover {
-  border-color: var(--border);
-  transform: translateY(-2px);
+.matrix__cell {
+  background: var(--surface);
+  padding: 28px 26px;
+  transition: background 150ms ease;
 }
-.anatomy__key {
-  display: inline-block;
-  font-family: var(--font-mono);
-  font-size: 12.5px;
-  color: var(--accent);
-  background: var(--accent-dim);
-  border-radius: 6px;
-  padding: 3px 8px;
-  margin-bottom: 14px;
+.matrix__cell:hover {
+  background: var(--surface-hover);
 }
-.anatomy__title {
+.matrix__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+.matrix__key {
+  font-size: 12px;
   font-weight: 600;
-  font-size: 1.05rem;
-  margin-bottom: 7px;
+  padding: 3px 9px;
+  border-radius: 5px;
 }
-.anatomy__desc {
+.matrix__key--brand {
+  color: #8dabff;
+  background: var(--accent-dim);
+  border: 1px solid var(--accent-border);
+}
+.matrix__key--live {
+  color: var(--live);
+  background: var(--live-dim);
+  border: 1px solid var(--live-border);
+}
+.matrix__key--gate {
+  color: var(--gate);
+  background: var(--gate-dim);
+  border: 1px solid var(--gate-border);
+}
+.matrix__idx {
+  font-size: 11.5px;
+  color: var(--text-faint);
+}
+.matrix__title {
+  font-size: 1.08rem;
+  font-weight: 650;
+  margin-bottom: 8px;
+  letter-spacing: -0.02em;
+}
+.matrix__desc {
   color: var(--text-dim);
-  font-size: 0.94rem;
+  font-size: 0.92rem;
+  line-height: 1.62;
 }
-@media (max-width: 900px) {
+@media (max-width: 920px) {
   .concept__head {
     grid-template-columns: 1fr;
-    gap: 20px;
+    gap: 16px;
   }
-  .concept__anatomy {
+  .matrix {
     grid-template-columns: 1fr;
   }
 }

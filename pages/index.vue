@@ -13,6 +13,6 @@
 
 <script setup lang="ts">
 useHead({
-  title: 'ZevZev — The open-source platform for digital employees'
+  title: 'ZevZev — Employee as Code & Open Digital Workforce Platform'
 })
 </script>
