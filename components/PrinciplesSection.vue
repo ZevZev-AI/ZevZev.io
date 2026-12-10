@@ -21,9 +21,9 @@ const { locale } = useLocale()
 
 const copy = {
   en: {
-    eyebrow: 'Principles',
-    title: 'Opinionated where it counts.',
-    lede: 'Five design principles shape every decision in ZevZev — and every employee you build on it.',
+    eyebrow: 'Principles · Intelligent Organization',
+    title: 'Built for AI-native, Intelligent Organizations.',
+    lede: 'Five design principles shape every decision in ZevZev — turning isolated agents into a coherent, governable digital organization alongside your human team.',
     principles: [
       { name: 'Local First', desc: 'Your workforce runs on your machine and your infrastructure. No mandatory cloud, no lock-in.' },
       { name: 'Runtime Neutral', desc: 'Hermes, OpenAI Agent SDK, LangGraph, CrewAI — the runtime is a swappable adapter, not a dependency.' },
@@ -33,9 +33,9 @@ const copy = {
     ]
   },
   zh: {
-    eyebrow: '原则',
-    title: '在关键之处，坚持主张。',
-    lede: '五条设计原则塑造了 ZevZev 中的每一个决策 —— 以及你在其之上构建的每一名员工。',
+    eyebrow: '设计原则 · 智能组织',
+    title: '面向智能组织的底层工程主张。',
+    lede: '五条核心原则贯穿 ZevZev 的每一层设计 —— 把零散的 AI 助手组织成与人类团队共生演进、可治理、可评估的智能组织。',
     principles: [
       { name: '本地优先', desc: '你的劳动力运行在你自己的机器与基础设施上。不强制上云，不锁定。' },
       { name: '运行时中立', desc: 'Hermes、OpenAI Agent SDK、LangGraph、CrewAI —— 运行时是可替换的适配器，而非依赖。' },
