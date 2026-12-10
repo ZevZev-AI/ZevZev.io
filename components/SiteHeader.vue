@@ -31,6 +31,7 @@
 
       <nav class="hd__nav" aria-label="Primary">
         <a href="#concept">{{ t.concept }}</a>
+        <a href="#team">{{ t.team }}</a>
         <a href="#features">{{ t.modules }}</a>
         <a href="#lifecycle">{{ t.lifecycle }}</a>
         <a href="#zevops">ZevOps</a>
@@ -74,6 +75,7 @@ const { locale, setLocale } = useLocale()
 const copy = {
   en: {
     concept: 'Concept',
+    team: 'Team Room',
     modules: 'Modules',
     lifecycle: 'Lifecycle',
     quickstart: 'Quick Start',
@@ -81,6 +83,7 @@ const copy = {
   },
   zh: {
     concept: '概念',
+    team: '团队协作',
     modules: '模块',
     lifecycle: '生命周期',
     quickstart: '快速开始',

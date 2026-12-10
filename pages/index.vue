@@ -2,6 +2,7 @@
   <div>
     <HeroSection />
     <ConceptSection />
+    <TeamTopologySection />
     <FeatureGrid />
     <LifecycleFlow />
     <FlagshipZevOps />
