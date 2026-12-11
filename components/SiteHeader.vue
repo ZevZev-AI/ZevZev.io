@@ -15,8 +15,8 @@
       <nav class="hd__nav" aria-label="Primary">
         <a href="#studio">Studio</a>
         <a href="#concept">{{ t.concept }}</a>
+        <a href="#architecture">{{ t.arch }}</a>
         <a href="#team">{{ t.team }}</a>
-        <a href="#features">{{ t.modules }}</a>
         <a href="#lifecycle">{{ t.lifecycle }}</a>
         <a href="#quickstart">{{ t.quickstart }}</a>
       </nav>
@@ -59,6 +59,7 @@ const { locale, setLocale } = useLocale()
 const copy = {
   en: {
     concept: 'Spec v1',
+    arch: '4-Plane OS',
     team: 'Topology',
     modules: 'Platform',
     lifecycle: 'Lifecycle',
@@ -67,6 +68,7 @@ const copy = {
   },
   zh: {
     concept: '规范 v1',
+    arch: '四面架构',
     team: '协同拓扑',
     modules: '平台能力',
     lifecycle: '生命周期',

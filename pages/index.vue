@@ -3,6 +3,7 @@
     <HeroSection />
     <StudioShowcase />
     <ConceptSection />
+    <ArchitectureSection />
     <TeamTopologySection />
     <FeatureGrid />
     <LifecycleFlow />
