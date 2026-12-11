@@ -25,6 +25,17 @@
         </article>
       </div>
 
+      <div class="os__boundary">
+        <div class="os__bcol">
+          <span class="status-pill status-pill--brand"><span class="status-dot" />{{ t.ossBoundaryTag }}</span>
+          <p>{{ t.ossBoundaryDesc }}</p>
+        </div>
+        <div class="os__bcol">
+          <span class="status-pill status-pill--live"><span class="status-dot" />{{ t.saasBoundaryTag }}</span>
+          <p>{{ t.saasBoundaryDesc }}</p>
+        </div>
+      </div>
+
       <!-- Dual-Track Harness Architecture -->
       <div class="harness__wrap">
         <div class="harness__head">
@@ -99,6 +110,12 @@ const copy = {
         desc: 'Declarative employee.yaml + SOUL.md + skills/ + drills/ under zevzev.io/v1, executed by outbound-only zevd nodes with zero inbound ports.'
       }
     ],
+    ossBoundaryTag: 'OPEN SOURCE (FREE · APACHE-2.0)',
+    ossBoundaryDesc:
+      'ZevZev Core (zevzev.io/v1 + Dual-Track Harness + zev / zevd) and single-user ZevZev Studio (Desktop & Web + Solo SSH) are open source so anyone can adopt the standard with zero lock-in.',
+    saasBoundaryTag: 'ZEVZEV CLOUD HYBRID SAAS & ENTERPRISE',
+    saasBoundaryDesc:
+      'ZevZev Work (multi-user unified inbox, IM approvals & validation) and ZevZev Control (shared node pools, LLM Gateway, Runtime Fence & Trusted Broker) power ZevZev Cloud Hybrid SaaS — control plane in the cloud while outbound-only zevd keeps code inside your own network.',
     harnessEyebrow: 'Dual-Track Execution Harness',
     harnessTitle: 'Native Governed Harness + Pluggable External CLI Adapters.',
     harnessSub:
@@ -170,6 +187,12 @@ const copy = {
         desc: '以 zevzev.io/v1 管理 employee.yaml + SOUL.md + skills/ + drills/，通过零入站出站型 zevd 节点运行。'
       }
     ],
+    ossBoundaryTag: '开源免费（OSS · Apache-2.0）',
+    ossBoundaryDesc:
+      'ZevZev Core（zevzev.io/v1 协议 + 单机双轨 Harness + zev/zevd）与单人版 ZevZev Studio（含单人 SSH 远程开发）坚持开源，零门槛建立行业标准与生态。',
+    saasBoundaryTag: 'ZEVZEV CLOUD 混合云 SaaS 与企业版',
+    saasBoundaryDesc:
+      'ZevZev Work（多人同构收件箱、飞书/Slack 审批与人类验收）与 ZevZev Control（共享异构节点池、LLM Gateway 总电表、Runtime Fence 与 Trusted Broker）以混合云 SaaS 或私有化交付——控制面免运维，客户本机出站接入，代码不出内网。',
     harnessEyebrow: '双轨执行内核 · Dual-Track Harness',
     harnessTitle: '自有受治理原生 Harness + 可插拔外部 CLI Adapter 并存。',
     harnessSub:
@@ -264,6 +287,28 @@ const t = computed(() => copy[locale.value])
   line-height: 1.6;
 }
 
+.os__boundary {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+  margin-bottom: 24px;
+}
+.os__bcol {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+.os__bcol p {
+  font-size: 0.88rem;
+  color: var(--text-dim);
+  line-height: 1.62;
+}
+
 .harness__wrap {
   background: var(--bg);
   border: 1px solid var(--border);
@@ -344,6 +389,7 @@ const t = computed(() => copy[locale.value])
 }
 @media (max-width: 820px) {
   .os__head,
+  .os__boundary,
   .harness__grid {
     grid-template-columns: 1fr;
     gap: 18px;
@@ -353,7 +399,29 @@ const t = computed(() => copy[locale.value])
   .os__planes {
     grid-template-columns: 1fr;
   }
-  .harness__wrap {
+  .os__boundary {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+  margin-bottom: 24px;
+}
+.os__bcol {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+.os__bcol p {
+  font-size: 0.88rem;
+  color: var(--text-dim);
+  line-height: 1.62;
+}
+
+.harness__wrap {
     padding: 20px 18px;
   }
 }
