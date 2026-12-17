@@ -1,10 +1,11 @@
 <template>
-  <section id="studio" class="section section--elev">
-    <div class="container">
+  <section id="studio" class="section section--elev st-hero">
+    <div class="st-hero__grid" aria-hidden="true" />
+    <div class="container st-hero__inner">
       <div class="st__head">
         <div>
           <span class="eyebrow">{{ t.eyebrow }}</span>
-          <h2 class="section-title">{{ t.title }}</h2>
+          <h1 class="section-title st__page-title">{{ t.title }}</h1>
           <p class="section-lede">{{ t.lede }}</p>
         </div>
 
@@ -393,6 +394,28 @@ const currentView = computed(() => t.value.views[mode.value])
 </script>
 
 <style scoped>
+.st-hero {
+  position: relative;
+  overflow: hidden;
+  padding-top: 72px;
+}
+.st-hero__grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 40px 40px;
+  mask-image: radial-gradient(ellipse 85% 65% at 50% 0%, #000 18%, transparent 78%);
+  pointer-events: none;
+}
+.st-hero__inner {
+  position: relative;
+}
+.st__page-title {
+  font-size: clamp(2.1rem, 4.1vw, 3.15rem);
+  line-height: 1.08;
+}
 .st__head {
   display: flex;
   align-items: flex-end;

@@ -1,7 +1,7 @@
 <template>
   <header class="hd">
     <div class="container hd__inner">
-      <a href="#top" class="hd__brand" aria-label="ZevZev home">
+      <NuxtLink to="/" class="hd__brand" aria-label="ZevZev Open Source Home">
         <svg class="hd__mark" viewBox="0 0 64 64" fill="none" role="img" aria-label="ZevZev">
           <path d="M10 10 H41 V18 L21 38 H10 L30 18 H10 Z" fill="#F2F4F8" />
           <path d="M54 54 H23 V46 L43 26 H54 L34 46 H54 Z" fill="#F2F4F8" />
@@ -9,16 +9,15 @@
           <rect x="10" y="46" width="8" height="8" rx="1.5" fill="#2EE6B8" />
         </svg>
         <span class="hd__name">ZevZev</span>
-        <span class="hd__tag mono">zevzev.io/v1</span>
-      </a>
+        <span class="hd__tag mono">zevzev.io</span>
+      </NuxtLink>
 
       <nav class="hd__nav" aria-label="Primary">
-        <a href="#studio">Studio</a>
-        <a href="#zevroute">ZevRoute</a>
-        <a href="#concept">{{ t.concept }}</a>
-        <a href="#architecture">{{ t.arch }}</a>
-        <a href="#lifecycle">{{ t.lifecycle }}</a>
-        <a href="#quickstart">{{ t.quickstart }}</a>
+        <NuxtLink to="/" class="hd__link" :class="{ 'is-active': isExact('/') }">{{ t.overview }}</NuxtLink>
+        <NuxtLink to="/core" class="hd__link" :class="{ 'is-active': isRoute('/core') }">Core</NuxtLink>
+        <NuxtLink to="/studio" class="hd__link" :class="{ 'is-active': isRoute('/studio') }">Studio</NuxtLink>
+        <NuxtLink to="/zevroute" class="hd__link" :class="{ 'is-active': isRoute('/zevroute') }">ZevRoute</NuxtLink>
+        <a href="#quickstart" class="hd__link">{{ t.quickstart }}</a>
       </nav>
 
       <div class="hd__actions">
@@ -41,7 +40,7 @@
           </button>
         </div>
 
-        <a class="hd__gh" :href="repo" target="_blank" rel="noopener" aria-label="GitHub">
+        <a class="hd__gh" :href="currentRepo" target="_blank" rel="noopener" aria-label="GitHub">
           <IconGithub />
           <span>GitHub</span>
         </a>
@@ -49,29 +48,50 @@
         <a class="btn btn--primary btn--sm" href="#quickstart">{{ t.getStarted }}</a>
       </div>
     </div>
+
+    <nav class="hd__mobile-nav" aria-label="Mobile sections">
+      <div class="container hd__mobile-inner">
+        <NuxtLink to="/" class="hd__mlink" :class="{ 'is-active': isExact('/') }">{{ t.overview }}</NuxtLink>
+        <NuxtLink to="/core" class="hd__mlink" :class="{ 'is-active': isRoute('/core') }">Core</NuxtLink>
+        <NuxtLink to="/studio" class="hd__mlink" :class="{ 'is-active': isRoute('/studio') }">Studio</NuxtLink>
+        <NuxtLink to="/zevroute" class="hd__mlink" :class="{ 'is-active': isRoute('/zevroute') }">ZevRoute</NuxtLink>
+      </div>
+    </nav>
   </header>
 </template>
 
 <script setup lang="ts">
-const repo = 'https://github.com/ZevZev-AI/ZevZev'
+const route = useRoute()
 const { locale, setLocale } = useLocale()
+
+function normalizePath(p: string) {
+  return p.length > 1 && p.endsWith('/') ? p.slice(0, -1) : p
+}
+
+function isExact(target: string) {
+  return normalizePath(route.path) === target
+}
+
+function isRoute(target: string) {
+  const cur = normalizePath(route.path)
+  return cur === target || cur.startsWith(`${target}/`)
+}
+
+const currentRepo = computed(() => {
+  if (isRoute('/studio')) return 'https://github.com/ZevZev-AI/zevzev-studio'
+  if (isRoute('/zevroute')) return 'https://github.com/ZevZev-AI/zevroute'
+  if (isRoute('/core')) return 'https://github.com/ZevZev-AI/ZevZev'
+  return 'https://github.com/ZevZev-AI'
+})
 
 const copy = {
   en: {
-    concept: 'Spec v1',
-    arch: '4-Plane OS',
-    team: 'Topology',
-    modules: 'Platform',
-    lifecycle: 'Lifecycle',
+    overview: 'Overview',
     quickstart: 'Quick Start',
     getStarted: 'Get Started'
   },
   zh: {
-    concept: '规范 v1',
-    arch: '四面架构',
-    team: '协同拓扑',
-    modules: '平台能力',
-    lifecycle: '生命周期',
+    overview: '总览',
     quickstart: '快速开始',
     getStarted: '开始使用'
   }
@@ -84,7 +104,7 @@ const t = computed(() => copy[locale.value])
   position: sticky;
   top: 0;
   z-index: 50;
-  background: rgba(9, 11, 16, 0.82);
+  background: rgba(9, 11, 16, 0.86);
   backdrop-filter: saturate(160%) blur(16px);
   border-bottom: 1px solid var(--border-soft);
 }
@@ -123,16 +143,25 @@ const t = computed(() => copy[locale.value])
 .hd__nav {
   display: flex;
   align-items: center;
-  gap: 24px;
+  gap: 6px;
   font-size: 0.88rem;
   font-weight: 500;
   color: var(--text-dim);
 }
-.hd__nav a {
-  transition: color 140ms ease;
+.hd__link {
+  padding: 6px 11px;
+  border-radius: 7px;
+  border: 1px solid transparent;
+  transition: color 140ms ease, background 140ms ease, border-color 140ms ease;
 }
-.hd__nav a:hover {
+.hd__link:hover {
   color: var(--text);
+  background: rgba(255, 255, 255, 0.03);
+}
+.hd__link.is-active {
+  color: #ffffff;
+  background: var(--accent-dim);
+  border-color: var(--accent-border);
 }
 .hd__actions {
   display: flex;
@@ -184,9 +213,39 @@ const t = computed(() => copy[locale.value])
   width: 17px;
   height: 17px;
 }
+.hd__mobile-nav {
+  display: none;
+  border-top: 1px solid var(--border-soft);
+  background: rgba(9, 11, 16, 0.94);
+}
+.hd__mobile-inner {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  overflow-x: auto;
+}
+.hd__mlink {
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--text-dim);
+  padding: 5px 10px;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+.hd__mlink.is-active {
+  color: #ffffff;
+  background: var(--accent-dim);
+  border-color: var(--accent-border);
+}
 @media (max-width: 920px) {
   .hd__nav {
     display: none;
+  }
+  .hd__mobile-nav {
+    display: block;
   }
 }
 @media (max-width: 560px) {

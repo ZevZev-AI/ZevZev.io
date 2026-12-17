@@ -39,9 +39,25 @@
 </template>
 
 <script setup lang="ts">
+const props = withDefaults(
+  defineProps<{
+    defaultTab?: 'cli' | 'daemon' | 'studio' | 'zevroute'
+  }>(),
+  {
+    defaultTab: 'cli'
+  }
+)
+
 const { locale } = useLocale()
-const activeTab = ref<'cli' | 'daemon' | 'studio' | 'zevroute'>('cli')
+const activeTab = ref<'cli' | 'daemon' | 'studio' | 'zevroute'>(props.defaultTab)
 const copied = ref(false)
+
+watch(
+  () => props.defaultTab,
+  (next) => {
+    activeTab.value = next
+  }
+)
 
 const copy = {
   en: {

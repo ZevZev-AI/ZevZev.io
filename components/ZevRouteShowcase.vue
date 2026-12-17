@@ -1,10 +1,11 @@
 <template>
-  <section id="zevroute" class="section">
-    <div class="container">
+  <section id="zevroute" class="section zr-hero">
+    <div class="zr-hero__grid" aria-hidden="true" />
+    <div class="container zr-hero__inner">
       <div class="zr__head">
         <div>
           <span class="eyebrow">{{ t.eyebrow }}</span>
-          <h2 class="section-title">{{ t.title }}</h2>
+          <h1 class="section-title zr__page-title">{{ t.title }}</h1>
           <p class="section-lede">{{ t.lede }}</p>
         </div>
 
@@ -342,6 +343,28 @@ const traceHtml = `<span class="tok-comment"># Caller declares scene only — Ze
 </script>
 
 <style scoped>
+.zr-hero {
+  position: relative;
+  overflow: hidden;
+  padding-top: 72px;
+}
+.zr-hero__grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 40px 40px;
+  mask-image: radial-gradient(ellipse 85% 65% at 50% 0%, #000 18%, transparent 78%);
+  pointer-events: none;
+}
+.zr-hero__inner {
+  position: relative;
+}
+.zr__page-title {
+  font-size: clamp(2.1rem, 4.1vw, 3.15rem);
+  line-height: 1.08;
+}
 .zr__head {
   display: flex;
   align-items: flex-end;

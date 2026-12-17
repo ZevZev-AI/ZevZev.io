@@ -19,8 +19,8 @@
         <p class="hero__sub" v-html="t.sub" />
 
         <div class="hero__cta">
-          <a class="btn btn--primary" href="#studio">{{ t.exploreStudio }}</a>
-          <a class="btn btn--ghost" href="#quickstart">{{ t.getStarted }}</a>
+          <a class="btn btn--primary" href="#quickstart">{{ t.getStarted }}</a>
+          <NuxtLink class="btn btn--ghost" to="/studio">{{ t.exploreStudio }} →</NuxtLink>
           <a class="btn btn--ghost" :href="repo" target="_blank" rel="noopener">
             <IconGithub />
             {{ t.star }}

@@ -399,29 +399,7 @@ const t = computed(() => copy[locale.value])
   .os__planes {
     grid-template-columns: 1fr;
   }
-  .os__boundary {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 14px;
-  margin-bottom: 24px;
-}
-.os__bcol {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  padding: 18px 20px;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 10px;
-}
-.os__bcol p {
-  font-size: 0.88rem;
-  color: var(--text-dim);
-  line-height: 1.62;
-}
-
-.harness__wrap {
+  .harness__wrap {
     padding: 20px 18px;
   }
 }
