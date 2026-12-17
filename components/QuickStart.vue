@@ -40,7 +40,7 @@
 
 <script setup lang="ts">
 const { locale } = useLocale()
-const activeTab = ref<'cli' | 'daemon' | 'studio'>('cli')
+const activeTab = ref<'cli' | 'daemon' | 'studio' | 'zevroute'>('cli')
 const copied = ref(false)
 
 const copy = {
@@ -111,6 +111,25 @@ pnpm dev`,
 
 <span class="tok-out">ZevZev Studio Ready → </span><span class="tok-key">Desktop + Web Workbench</span> <span class="tok-ok">✓</span>
 <span class="tok-out">Modes: </span><span class="tok-str">Office Folder</span><span class="tok-out"> · </span><span class="tok-str">Git Worktree</span><span class="tok-out"> · </span><span class="tok-str">SSH Remote</span><span class="tok-out"> · </span><span class="tok-gate">Approval Gates</span>`
+  },
+  {
+    id: 'zevroute' as const,
+    label: 'ZevRoute · AI Gateway',
+    raw: `git clone https://github.com/ZevZev-AI/zevroute.git && cd zevroute/deploy/compose
+docker compose up -d --build
+curl -s localhost:8080/v1/chat/completions \\
+  -H 'Authorization: Bearer demo-token-change-me-0001' \\
+  -H 'X-ZR-Scene: comment-moderation' \\
+  -d '{"messages":[{"role":"user","content":"is this ok?"}]}'`,
+    html: `<span class="tok-comment"># Boot ZevRoute + etcd + Redis + Console + mock upstream + Prometheus</span>
+<span class="tok-prompt">$</span> <span class="tok-cmd">git clone https://github.com/ZevZev-AI/zevroute.git &amp;&amp; cd zevroute/deploy/compose</span>
+<span class="tok-prompt">$</span> <span class="tok-cmd">docker compose up -d --build</span>
+
+<span class="tok-comment"># Route by business scene (Console at http://localhost:9300)</span>
+<span class="tok-prompt">$</span> <span class="tok-cmd">curl -s localhost:8080/v1/chat/completions \\</span>
+    <span class="tok-cmd">-H 'X-ZR-Scene: comment-moderation' \\</span>
+    <span class="tok-cmd">-d '{"messages":[{"role":"user","content":"is this ok?"}]}'</span>
+<span class="tok-out">X-ZR-Target: </span><span class="tok-str">flash@relay</span><span class="tok-out"> · X-ZR-Stage: </span><span class="tok-key">discount</span><span class="tok-out"> · </span><span class="tok-ok">200 OK ✓</span>`
   }
 ]
 

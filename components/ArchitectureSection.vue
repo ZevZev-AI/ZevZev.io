@@ -112,7 +112,7 @@ const copy = {
     ],
     ossBoundaryTag: 'OPEN SOURCE (FREE · APACHE-2.0)',
     ossBoundaryDesc:
-      'ZevZev Core (zevzev.io/v1 + Dual-Track Harness + zev / zevd) and single-user ZevZev Studio (Desktop & Web + Solo SSH) are open source so anyone can adopt the standard with zero lock-in.',
+      'ZevZev Core (zevzev.io/v1 + Dual-Track Harness + zev / zevd), single-user ZevZev Studio (Desktop & Web + Solo SSH), and ZevRoute (scene-aware AI gateway with L1–L7 fallback) are open source under Apache-2.0 so anyone can adopt the stack with zero lock-in.',
     saasBoundaryTag: 'ZEVZEV CLOUD HYBRID SAAS & ENTERPRISE',
     saasBoundaryDesc:
       'ZevZev Work (multi-user unified inbox, IM approvals & validation) and ZevZev Control (shared node pools, LLM Gateway, Runtime Fence & Trusted Broker) power ZevZev Cloud Hybrid SaaS — control plane in the cloud while outbound-only zevd keeps code inside your own network.',
@@ -189,7 +189,7 @@ const copy = {
     ],
     ossBoundaryTag: '开源免费（OSS · Apache-2.0）',
     ossBoundaryDesc:
-      'ZevZev Core（zevzev.io/v1 协议 + 单机双轨 Harness + zev/zevd）与单人版 ZevZev Studio（含单人 SSH 远程开发）坚持开源，零门槛建立行业标准与生态。',
+      'ZevZev Core（zevzev.io/v1 协议 + 单机双轨 Harness + zev/zevd）、单人版 ZevZev Studio（含单人 SSH 远程开发）以及 ZevRoute（按业务场景路由的七层兜底开源 AI 网关）均以 Apache-2.0 开源，零门槛建立行业标准与生态。',
     saasBoundaryTag: 'ZEVZEV CLOUD 混合云 SaaS 与企业版',
     saasBoundaryDesc:
       'ZevZev Work（多人同构收件箱、飞书/Slack 审批与人类验收）与 ZevZev Control（共享异构节点池、LLM Gateway 总电表、Runtime Fence 与 Trusted Broker）以混合云 SaaS 或私有化交付——控制面免运维，客户本机出站接入，代码不出内网。',

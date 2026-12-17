@@ -34,6 +34,7 @@
         <div class="ft__links">
           <a :href="repo" target="_blank" rel="noopener">ZevZev Core</a>
           <a :href="studioRepo" target="_blank" rel="noopener">ZevZev Studio</a>
+          <a :href="routeRepo" target="_blank" rel="noopener">ZevRoute</a>
           <a href="https://zevzev.ai" target="_blank" rel="noopener">zevzev.ai</a>
           <a href="https://zevzev.cn" target="_blank" rel="noopener">zevzev.cn</a>
           <span class="ft__copy">© {{ year }} GigaValue</span>
@@ -46,6 +47,7 @@
 <script setup lang="ts">
 const repo = 'https://github.com/ZevZev-AI/ZevZev'
 const studioRepo = 'https://github.com/ZevZev-AI/zevzev-studio'
+const routeRepo = 'https://github.com/ZevZev-AI/zevroute'
 const year = new Date().getFullYear()
 const { locale } = useLocale()
 

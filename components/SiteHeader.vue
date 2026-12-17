@@ -14,9 +14,9 @@
 
       <nav class="hd__nav" aria-label="Primary">
         <a href="#studio">Studio</a>
+        <a href="#zevroute">ZevRoute</a>
         <a href="#concept">{{ t.concept }}</a>
         <a href="#architecture">{{ t.arch }}</a>
-        <a href="#team">{{ t.team }}</a>
         <a href="#lifecycle">{{ t.lifecycle }}</a>
         <a href="#quickstart">{{ t.quickstart }}</a>
       </nav>

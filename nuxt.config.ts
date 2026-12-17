@@ -14,14 +14,14 @@ export default defineNuxtConfig({
         {
           name: 'description',
           content:
-            'ZevZev is the open-source platform for Intelligent Organizations. Define, orchestrate, evaluate, and govern digital employees with Employee as Code (zevzev.io/v1).'
+            'Open-source stack for Intelligent Organizations: ZevZev Core (zevzev.io/v1), ZevZev Studio dual-mode workbench, and ZevRoute scene-aware AI gateway with 7-layer fallback.'
         },
         { name: 'theme-color', content: '#090b10' },
         { property: 'og:title', content: 'ZevZev — Employee as Code. Governed by design.' },
         {
           property: 'og:description',
           content:
-            'Kubernetes manages containers. ZevZev manages digital employees. Open-source spec (zevzev.io/v1), CLI, and ZevZev Studio.'
+            'Open-source stack: ZevZev Core (zevzev.io/v1), ZevZev Studio, and ZevRoute scene-aware AI gateway.'
         },
         { property: 'og:type', content: 'website' }
       ],

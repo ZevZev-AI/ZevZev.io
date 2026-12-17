@@ -2,6 +2,7 @@
   <div>
     <HeroSection />
     <StudioShowcase />
+    <ZevRouteShowcase />
     <ConceptSection />
     <ArchitectureSection />
     <TeamTopologySection />
