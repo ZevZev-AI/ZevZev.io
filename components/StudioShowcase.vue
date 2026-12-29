@@ -199,16 +199,16 @@ const mode = ref<'bot' | 'dev' | 'office'>('bot')
 const copy = {
   en: {
     eyebrow: 'Primary Bot Host & Local-First Memory Hub · ZevZev Studio',
-    title: 'Your Primary Bot workbench — zero raw cloud upload, built for engineers and business teams.',
-    lede: 'ZevZev Studio runs each member’s Primary Bot (@handle) and Local-First Cross-Agent Memory Hub (L0/L1) right on-device. Deflect routine A2A/H2A lookups automatically while switching seamlessly between isolated Git Worktrees and zero-terminal Office Folders.',
+    title: 'Your Primary Bot workbench — local memory, zero raw upload.',
+    lede: 'ZevZev Studio runs each member’s Primary Bot (@handle) and Local-First Cross-Agent Memory Hub (L0/L1) on-device. Deflect routine A2A/H2A lookups automatically while switching between isolated Git Worktrees and zero-terminal Office Folders.',
     repoCta: 'ZevZev Studio on GitHub',
     runLocal: 'Run Locally',
-    modeBot: 'Primary Bot & L0/L1 Memory',
-    modeDev: 'Git Worktree (Dev)',
-    modeOffice: 'Office Folder (Business)',
-    nodeBot: 'L0/L1 On-Device · Zero Raw Upload',
-    nodeSsh: 'Local + SSH Remote',
-    nodeLocal: 'Local Folder · No Terminal',
+    modeBot: 'Primary Bot · L0/L1',
+    modeDev: 'Git Worktree',
+    modeOffice: 'Office Folder',
+    nodeBot: 'L0/L1 Local · Zero Upload',
+    nodeSsh: 'Local + Solo SSH',
+    nodeLocal: 'Local Folder · Zero CLI',
     botStripKpi: '78% Bot Deflection · 0 Raw Chats Uploaded',
     sidebarWorkspaces: 'WORKSPACES & MEMORY',
     sidebarEmployees: 'PRIMARY BOT & EMPLOYEES',
@@ -217,8 +217,8 @@ const copy = {
     views: {
       bot: {
         workspaces: [
-          { name: '◎ @ferris · Primary Bot', tag: 'bot_first', active: true },
-          { name: '◈ Local Memory (L0)', tag: 'mcp', active: false },
+          { name: '◎ @ferris Bot', tag: 'bot_first', active: true },
+          { name: '◈ Local Memory', tag: 'L0 mcp', active: false },
           { name: '⎇ billing-api', tag: 'worktree', active: false },
           { name: '◰ q4-launch', tag: 'folder', active: false }
         ],
@@ -338,17 +338,17 @@ const copy = {
     ]
   },
   zh: {
-    eyebrow: '前置数字分身宿主 × 本机跨 Agent 记忆中枢 · ZEVZEV STUDIO',
-    title: '你的前置数字分身工作台：跨 Agent 记忆留本地，办公与研发双模式一体。',
+    eyebrow: '前置分身宿主 × 本机记忆中枢 · ZEVZEV STUDIO',
+    title: '前置数字分身工作台：跨 Agent 记忆留本地，办公研发一体。',
     lede: 'ZevZev Studio 在成员本机承载前置数字分身（Primary Bot）与 Local-First 跨 Agent 记忆中枢（L0/L1）—— 原始对话 100% 不离机，自动拦截 A2A / H2A 常规问询，同时原生融合白领办公目录与研发隔离 Git Worktree。',
     repoCta: '访问 ZevZev Studio 仓库',
     runLocal: '本地启动',
-    modeBot: '前置分身 & 本机记忆 (L0/L1)',
-    modeDev: '研发工作树模式 (Git)',
-    modeOffice: '办公目录模式 (Folder)',
-    nodeBot: 'L0/L1 原始零上传 · 出站隔离',
-    nodeSsh: '本机 + 单人 SSH 远程机',
-    nodeLocal: '本地目录 · 零命令行门槛',
+    modeBot: '前置分身 · L0/L1',
+    modeDev: '研发 Worktree',
+    modeOffice: '办公目录',
+    nodeBot: 'L0/L1 本机 · 零上传',
+    nodeSsh: '本机 + 单人 SSH',
+    nodeLocal: '本地目录 · 零命令行',
     botStripKpi: '分身拦截率 78% · 0 条原始聊天上传云端',
     sidebarWorkspaces: '工作空间与本机记忆',
     sidebarEmployees: '前置分身与在岗员工',
@@ -357,8 +357,8 @@ const copy = {
     views: {
       bot: {
         workspaces: [
-          { name: '◎ @ferris · 前置分身', tag: 'bot_first', active: true },
-          { name: '◈ 本机记忆档案 (L0)', tag: 'mcp', active: false },
+          { name: '◎ @ferris 分身', tag: 'bot_first', active: true },
+          { name: '◈ 本机记忆 (L0)', tag: 'mcp', active: false },
           { name: '⎇ billing-api', tag: 'worktree', active: false },
           { name: '◰ q4-launch', tag: 'folder', active: false }
         ],
@@ -487,7 +487,7 @@ const currentView = computed(() => t.value.views[mode.value])
 .st-hero {
   position: relative;
   overflow: hidden;
-  padding-top: 72px;
+  padding-top: 52px;
 }
 .st-hero__grid {
   position: absolute;
@@ -503,16 +503,16 @@ const currentView = computed(() => t.value.views[mode.value])
   position: relative;
 }
 .st__page-title {
-  font-size: clamp(2.1rem, 4.1vw, 3.15rem);
-  line-height: 1.08;
+  font-size: clamp(1.75rem, 3.1vw, 2.45rem);
+  line-height: 1.16;
 }
 .st__head {
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
-  gap: 28px;
+  gap: 24px;
   flex-wrap: wrap;
-  margin-bottom: 36px;
+  margin-bottom: 28px;
 }
 .st__head-actions {
   display: flex;
@@ -580,14 +580,15 @@ const currentView = computed(() => t.value.views[mode.value])
   background: transparent;
   color: var(--text-dim);
   font-family: var(--font-sans);
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 600;
-  padding: 5px 12px;
+  padding: 5px 10px;
   border-radius: 6px;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
+  white-space: nowrap;
   transition: all 140ms ease;
 }
 .wb__mode-btn:hover {
