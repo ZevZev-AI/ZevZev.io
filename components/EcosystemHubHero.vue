@@ -73,9 +73,9 @@ const { locale } = useLocale()
 const copy = {
   en: {
     badge: 'ZevZev Open Source · Bot-First Network · Local-First Memory',
-    titleLine1: 'Let teammates & agents ask your Primary Bot first —',
-    titleLine2: 'escalate only when judgment matters.',
-    sub: 'ZevZev is the open-source operating system for AI-native organizations. Define digital employees as code with ZevZev Core, run your Primary Bot & Local-First Cross-Agent Memory Hub (L0/L1/L2) in ZevZev Studio, and route multi-provider AI traffic reliably with ZevRoute.',
+    titleLine1: 'Ask your Primary Bot first.',
+    titleLine2: 'Escalate only when judgment matters.',
+    sub: 'The open-source operating system for AI-native organizations — define digital employees as code with ZevZev Core, host your Primary Bot & zero-upload cross-agent memory (L0/L1/L2) in ZevZev Studio, and route multi-provider AI traffic with ZevRoute.',
     exploreCore: 'Explore ZevZev Studio',
     quickStart: 'Quick Start',
     triadEyebrow: 'Open-Source Projects',
@@ -119,9 +119,9 @@ const copy = {
   },
   zh: {
     badge: 'ZevZev 开源生态 · Bot-First 协作网络 · Local-First 记忆中枢',
-    titleLine1: '让同事与 Agent 先找你的数字分身，',
-    titleLine2: '只在需要拍板时求助真人。',
-    sub: 'ZevZev 是面向智能组织的开源数字员工操作系统 —— 用 ZevZev Core 声明员工即代码与升级契约，用 ZevZev Studio 承载前置分身与本机零上传跨 Agent 记忆中枢（L0/L1/L2），用 ZevRoute 提供七层兜底场景路由 AI 网关。',
+    titleLine1: '先找数字分身，',
+    titleLine2: '只在拍板时求助真人。',
+    sub: '面向智能组织的开源数字员工操作系统 —— 用 ZevZev Core 声明员工即代码与升级契约，用 ZevZev Studio 承载前置分身与本机零上传跨 Agent 记忆中枢（L0/L1/L2），用 ZevRoute 提供七层兜底场景路由 AI 网关。',
     exploreCore: '探索 ZevZev Studio',
     quickStart: '快速开始',
     triadEyebrow: '开源项目矩阵',
@@ -171,7 +171,7 @@ const t = computed(() => copy[locale.value])
 <style scoped>
 .hub {
   position: relative;
-  padding: 84px 0 92px;
+  padding: 64px 0 72px;
   overflow: hidden;
   border-bottom: 1px solid var(--border-soft);
 }
@@ -204,8 +204,8 @@ const t = computed(() => copy[locale.value])
   position: relative;
 }
 .hub__top {
-  max-width: 780px;
-  margin-bottom: 60px;
+  max-width: 860px;
+  margin-bottom: 44px;
 }
 .hub__badge {
   display: inline-flex;
@@ -234,25 +234,25 @@ const t = computed(() => copy[locale.value])
   color: var(--text-faint);
 }
 .hub__title {
-  font-size: clamp(2.5rem, 5.2vw, 4rem);
+  font-size: clamp(1.95rem, 3.6vw, 2.95rem);
   font-weight: 700;
-  line-height: 1.06;
-  letter-spacing: -0.04em;
+  line-height: 1.14;
+  letter-spacing: -0.035em;
 }
 .hub__accent {
   color: var(--accent);
 }
 .hub__sub {
-  margin-top: 22px;
-  font-size: 1.08rem;
+  margin-top: 18px;
+  font-size: 0.98rem;
   color: var(--text-dim);
-  max-width: 680px;
-  line-height: 1.72;
+  max-width: 660px;
+  line-height: 1.7;
 }
 .hub__cta {
   display: flex;
   gap: 12px;
-  margin-top: 30px;
+  margin-top: 24px;
   flex-wrap: wrap;
 }
 .hub__cta :deep(svg) {

@@ -105,8 +105,8 @@ const activeQuad = ref(0)
 const copy = {
   en: {
     eyebrow: 'Bot-First Collaboration Network · A2A · H2A · A2H · H2H',
-    title: 'Let teammates and agents ask your Primary Bot first — escalate only when judgment matters.',
-    lede: 'When every person runs AI agents, humans quickly turn into human routers copy-pasting context across chats. ZevZev gives every member a Primary Bot (@handle) backed by local memory so routine lookups resolve automatically and approvals arrive with pre-checked evidence and a 1-click draft.',
+    title: 'Four-quadrant Bot-First routing.',
+    lede: 'When every person runs AI agents, humans quickly turn into routers copy-pasting context across chats. ZevZev gives every member a Primary Bot (@handle) backed by local memory so routine lookups resolve automatically and approvals arrive with Evidence and a 1-click Draft.',
     requestLabel: 'INBOUND REQUEST & ROUTING',
     responseLabel: 'ON-DEVICE BOT EXECUTION / ESCALATION',
     quadrants: [
@@ -225,7 +225,7 @@ query: "SEV-1 payment webhook spike — confirm
   },
   zh: {
     eyebrow: 'Bot-First 组织协作网络 · A2A · H2A · A2H · H2H',
-    title: '让同事与 Agent 先找你的数字分身，只在需要拍板时求助真人。',
+    title: 'Bot-First 四象限协作协议。',
     lede: '当组织里每个人都用上 AI Agent，新的瓶颈变成「人沦为人肉路由器与上下文搬运工」。ZevZev 为每位成员配备挂载本机记忆的前置数字分身（Primary Bot），自动拦截 70%+ 常规问询，仅在审批、风险或关键决策时携证据与草稿一键升级真人。',
     requestLabel: '跨成员路由请求（INBOUND）',
     responseLabel: '本机分身查证 / 结构化升级（EXECUTION）',
@@ -532,8 +532,8 @@ const activeColor = computed(() => {
   margin-bottom: 24px;
 }
 .mem__title {
-  font-size: clamp(1.38rem, 2.4vw, 1.85rem);
-  line-height: 1.15;
+  font-size: clamp(1.28rem, 2.1vw, 1.62rem);
+  line-height: 1.2;
 }
 .mem__lede {
   font-size: 0.92rem;
