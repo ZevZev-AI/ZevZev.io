@@ -31,8 +31,8 @@ const copy = {
     lede: 'Every layer of ZevZev obeys five non-negotiable engineering principles — turning isolated AI tools into a coherent, accountable digital organization.',
     principles: [
       {
-        name: 'Local First',
-        desc: 'Your workforce runs on your machine and your infrastructure. Zero mandatory cloud lock-in; scale cleanly to shared node pools only when your team is ready.'
+        name: 'Local First · Zero Raw Upload',
+        desc: 'Your agents and L0 cross-agent SQLite FTS5 memory stay 100% on your machine. Primary Bots query local context on-device and return only policy-filtered answers — raw history never leaves your hardware.'
       },
       {
         name: 'Runtime Neutral',
@@ -47,8 +47,8 @@ const copy = {
         desc: 'Institutional know-how is packaged into versioned, testable skill modules — never buried in brittle, copy-pasted prompt strings.'
       },
       {
-        name: 'Governance By Design',
-        desc: 'Scoped tool gateways, human-in-the-loop approval gates, and immutable audit trails are declared from line one of every Employee manifest.'
+        name: 'Governance & Bot-First Escalation',
+        desc: 'Least-privilege ACLs, scoped tool gateways, [ESCALATE] Evidence + Draft human approval gates, and immutable audit trails are declared from line one of every Employee manifest.'
       }
     ]
   },
@@ -58,8 +58,8 @@ const copy = {
     lede: '五条工程原则贯穿 ZevZev 的每一层设计 —— 把零散不可控的 AI 工具，重塑为与人类团队共生演进、可治理、可审计的智能组织。',
     principles: [
       {
-        name: '本地优先（Local First）',
-        desc: '数字劳动力默认运行在你自己的机器与基础设施上，零云端强制锁定；待团队扩展时再无缝接入共享异构节点池。'
+        name: '本地优先 · 原始记忆零上传（Local First）',
+        desc: '数字劳动力与 L0 跨 Agent 本地 SQLite FTS5 记忆库 100% 留存你的设备；前置分身本机查证并按策略脱敏回复，原始对话永不离机。'
       },
       {
         name: '运行时中立（Runtime Neutral）',
@@ -74,8 +74,8 @@ const copy = {
         desc: '组织经验沉淀为可版本化、可测试、可复用的技能模块，彻底告别脆弱的复制粘贴提示词。'
       },
       {
-        name: '治理内建（Governance by Design）',
-        desc: '最小权限工具网关、人工审批门禁与不可篡改审计轨迹，从每份 Employee 清单的第一行起即内建其中。'
+        name: '治理内建与携证据升级（Governance by Design）',
+        desc: '最小权限可见性 ACL、工具网关、[ESCALATE] 携证据与草稿人工审批门禁与不可篡改审计轨迹，从每份 Employee 清单的第一行起即内建其中。'
       }
     ]
   }

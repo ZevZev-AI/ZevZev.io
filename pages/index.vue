@@ -1,6 +1,7 @@
 <template>
   <div>
     <EcosystemHubHero />
+    <BotFirstNetworkSection />
     <ArchitectureSection />
     <QuickStart default-tab="cli" />
     <PrinciplesSection />
@@ -12,20 +13,20 @@ useProductSeo({
   path: '/',
   ogImage: '/og-home.png',
   en: {
-    title: 'ZevZev — Open-Source Stack for Intelligent Organizations (Core, Studio, ZevRoute)',
+    title: 'ZevZev — Bot-First Collaboration Network & Local-First Open-Source Stack (Core, Studio, ZevRoute)',
     description:
-      'Build governed digital employee teams with the Apache-2.0 ZevZev open-source triad: ZevZev Core (zevzev.io/v1 Employee as Code), ZevZev Studio (office & Git worktree workbench), and ZevRoute (scene-aware AI gateway with 7-layer fallback).',
+      'The open-source foundation for AI-native organizations: Employee as Code (ZevZev Core), Primary Bot & Local-First Cross-Agent Memory workbench (ZevZev Studio), and scene-aware L1–L7 fallback AI gateway (ZevRoute).',
     keywords:
-      'ZevZev, Employee as Code, Intelligent Organization OS, open source AI agent platform, digital employees, zevzev.io/v1, ZevZev Core, ZevZev Studio, ZevRoute, AI gateway, Apache-2.0',
-    ogAlt: 'ZevZev Open Source Triad — ZevZev Core, ZevZev Studio, and ZevRoute'
+      'ZevZev, Bot-First Collaboration Network, A2A H2A A2H H2H, Local-First Cross-Agent Memory, Employee as Code, Intelligent Organization OS, zevzev.io/v1, ZevZev Core, ZevZev Studio, ZevRoute, Apache-2.0',
+    ogAlt: 'ZevZev Open Source Triad — Bot-First Collaboration Network & Local-First Stack'
   },
   zh: {
-    title: 'ZevZev 开源生态 — 智能组织三大底座（Core / Studio / ZevRoute）',
+    title: 'ZevZev 开源生态 — Bot-First 智能组织协作网络与本地优先三大底座（Core / Studio / ZevRoute）',
     description:
-      '以 Apache-2.0 协议开源的智能组织基础设施三件套：ZevZev Core（zevzev.io/v1 员工即代码规范与双轨内核）、ZevZev Studio（白领与研发双模式工作台）与 ZevRoute（按业务场景路由的七层兜底 AI 网关）。',
+      '面向 AI 原生组织的 Apache-2.0 开源基础设施：以 ZevZev Core 定义员工即代码（zevzev.io/v1），以 ZevZev Studio 承载前置数字分身与 Local-First 跨 Agent 记忆中枢（原始对话零上传），以 ZevRoute 提供七层兜底场景路由网关。',
     keywords:
-      'ZevZev, 员工即代码, 智能组织操作系统, 开源数字员工, zevzev.io/v1, ZevZev Core, ZevZev Studio, ZevRoute, 开源 AI 网关, Apache-2.0',
-    ogAlt: 'ZevZev 开源三件套 — ZevZev Core、ZevZev Studio 与 ZevRoute'
+      'ZevZev, Bot-First 组织协作网络, A2A H2A A2H H2H, Local-First 跨 Agent 记忆中枢, 员工即代码, 智能组织操作系统, zevzev.io/v1, ZevZev Core, ZevZev Studio, ZevRoute, Apache-2.0',
+    ogAlt: 'ZevZev 开源三件套 — Bot-First 协作网络与 Local-First 智能组织底座'
   },
   jsonLd: {
     '@context': 'https://schema.org',
@@ -66,7 +67,7 @@ useProductSeo({
             position: 2,
             name: 'ZevZev Studio',
             url: 'https://zevzev.io/studio',
-            description: 'Open-source dual-mode Human + AI workbench with Office Folder mode and Git Worktree engineering mode.'
+            description: 'Open-source Primary Bot & Local-First Cross-Agent Memory workbench uniting Office Folder mode with Git Worktree engineering mode.'
           },
           {
             '@type': 'ListItem',

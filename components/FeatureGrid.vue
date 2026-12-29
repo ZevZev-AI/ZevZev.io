@@ -77,16 +77,16 @@ const copy = {
     lede: 'A local-first, control-plane-decoupled architecture — pairing ZevZev Studio for everyday office and engineering teams with declarative Employee-as-Code runtimes.',
     spotlights: [
       {
-        title: 'ZevZev Studio · Dual-Mode Workbench',
-        tag: 'Office + Engineering',
-        desc: 'One desktop & web workspace built for the entire organization: clean Office Folders with zero terminal clutter for business teams, and isolated Git Worktrees + PTY terminals for engineers.',
-        chips: ['folder-mode', 'git-worktree', 'visual-yaml-debugger', 'web + electron']
+        title: 'Local-First Cross-Agent Memory Hub (L0 / L1 / L2)',
+        tag: 'Zero Raw Cloud Upload',
+        desc: 'Auto-index multi-agent sessions locally in SQLite FTS5 and share context via built-in local MCP (zev_memory_search). Your Primary Bot searches on-device to deflect 70%+ lookups while raw chats never leave your machine.',
+        chips: ['sqlite-fts5', 'local-mcp-memory', 'zero-raw-upload', 'L2-skill-promotion']
       },
       {
-        title: 'Multi-Employee Missions & 24×7 Nightly Shifts',
-        tag: 'Day & Night Relay',
-        desc: 'Coordinate specialists in real time by day; schedule overnight code cleanup, wiki curation, alert triage, and morning executive briefs by night — always bounded by human approval gates.',
-        chips: ['mission-brief', 'shared-blackboard', 'file-claims', 'approval-gates']
+        title: 'ZevZev Studio · Primary Bot & Dual-Mode Workbench',
+        tag: 'Bot-First · Office + Dev',
+        desc: 'Run your @handle Primary Bot alongside clean Office Folders for business teams and isolated Git Worktrees + PTY terminals for engineers — escalating only edge cases with pre-checked Evidence and 1-click Drafts.',
+        chips: ['A2A · H2A · A2H · H2H', 'folder-mode', 'git-worktree', 'escalation-inbox']
       }
     ],
     modules: [
@@ -128,16 +128,16 @@ const copy = {
     lede: '控制面与执行面彻底解耦的本地优先底座 —— 兼顾全员日常使用的 ZevZev Studio 与声明式 Employee as Code 规范。',
     spotlights: [
       {
-        title: 'ZevZev Studio · 白领与研发双模式工作台',
-        tag: '办公 + 研发一体化',
-        desc: '面向全员的 Web 与桌面端工作台：业务团队使用清爽的「办公目录空间」零黑框协作，研发工程师按仓库一键解锁隔离 Git Worktree 与内置 PTY 终端。',
-        chips: ['folder-mode', 'git-worktree', '可视化 YAML 调试', 'web + electron']
+        title: 'Local-First 跨 Agent 记忆中枢（L0 / L1 / L2）',
+        tag: '原始对话零上传',
+        desc: '在本机 SQLite FTS5 无感归档多 Agent 完整会话，通过内置本地 MCP（zev_memory_search）实现切换工具不断上下文；前置分身在本机检索脱敏作答，原始聊天 100% 不离机。',
+        chips: ['sqlite-fts5', '内置本地 MCP', '原始零上传', 'L2 资产沉淀']
       },
       {
-        title: '多数字员工编排与 7×24 夜间值守',
-        tag: '白昼协同 × 夜间自治',
-        desc: '白天与人类主管实时接力协同，夜间定时执行代码清理、知识库整理、告警分诊与晨间简报，高危动作自动停在人工审批门禁。',
-        chips: ['mission-brief', 'shared-blackboard', 'file-claims', '人工审批门禁']
+        title: 'ZevZev Studio · 前置分身与双模式工作台',
+        tag: 'Bot-First · 办公 + 研发',
+        desc: '一套面向全员的桌面与 Web 工作台：承载成员前置数字分身并原生融合白领零黑框「办公目录空间」与研发隔离「Git Worktree」，触及红线时携证据与草稿一键升级真人。',
+        chips: ['A2A · H2A · A2H · H2H', 'folder-mode', 'git-worktree', '求助收件箱']
       }
     ],
     modules: [
