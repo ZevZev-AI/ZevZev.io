@@ -19,7 +19,7 @@
         <p class="hub__sub">{{ t.sub }}</p>
 
         <div class="hub__cta">
-          <NuxtLink class="btn btn--primary" to="/core">{{ t.exploreCore }} →</NuxtLink>
+          <NuxtLink class="btn btn--primary" to="/studio">{{ t.exploreCore }} →</NuxtLink>
           <a class="btn btn--ghost" href="#quickstart">{{ t.quickStart }}</a>
           <a class="btn btn--ghost" href="https://github.com/ZevZev-AI" target="_blank" rel="noopener">
             <IconGithub />
@@ -72,11 +72,11 @@ const { locale } = useLocale()
 
 const copy = {
   en: {
-    badge: 'ZevZev Open Source · Apache-2.0 · Local-First Stack',
-    titleLine1: 'Open-source infrastructure for',
-    titleLine2: 'Intelligent Organizations.',
-    sub: 'Three modular, Apache-2.0 open-source building blocks — define digital employees as code with ZevZev Core, collaborate visually in ZevZev Studio, and route multi-provider AI traffic reliably with ZevRoute.',
-    exploreCore: 'Explore ZevZev Core',
+    badge: 'ZevZev Open Source · Bot-First Network · Local-First Memory',
+    titleLine1: 'Let teammates & agents ask your Primary Bot first —',
+    titleLine2: 'escalate only when judgment matters.',
+    sub: 'ZevZev is the open-source operating system for AI-native organizations. Define digital employees as code with ZevZev Core, run your Primary Bot & Local-First Cross-Agent Memory Hub (L0/L1/L2) in ZevZev Studio, and route multi-provider AI traffic reliably with ZevRoute.',
+    exploreCore: 'Explore ZevZev Studio',
     quickStart: 'Quick Start',
     triadEyebrow: 'Open-Source Projects',
     triadNote: 'Select a project to open its dedicated architecture & docs page',
@@ -88,20 +88,20 @@ const copy = {
         tag: 'zevzev.io/v1',
         tone: 'brand',
         name: 'ZevZev Core',
-        role: 'Employee as Code, Dual-Track Harness & CLI',
-        desc: 'Declarative employee.yaml + SOUL.md + skills/ + drills/ spec, outbound-only zevd daemon, 7-stage governed lifecycle, and zev eval benchmarking.',
+        role: 'Employee as Code, Escalation Rules & Dual-Track Harness',
+        desc: 'Declarative employee.yaml (scopeSummary + escalationRules) + SOUL.md + skills/ + drills/ spec, outbound-only zevd daemon, 7-stage governed lifecycle, and zev eval.',
         chips: ['Go', 'zev / zevd', 'Dual Harness', 'zev eval'],
         repo: 'ZevZev-AI/ZevZev'
       },
       {
-        num: '02 / WORKBENCH',
+        num: '02 / STUDIO',
         to: '/studio',
-        tag: 'Desktop & Web',
+        tag: 'Primary Bot + L0/L1',
         tone: 'live',
         name: 'ZevZev Studio',
-        role: 'Dual-Mode Human + Digital Employee Workbench',
-        desc: 'Single-user open workbench combining zero-terminal Office Folders for business teams with isolated Git Worktrees, PTY, Solo SSH remote dev, and 5-primitive Team Room.',
-        chips: ['Electron + Web', 'Office + Git', 'Solo SSH', 'Team Room'],
+        role: 'Primary Bot Host, Local-First Memory Hub & Dual-Mode Workbench',
+        desc: 'Open workbench hosting your on-device Primary Bot and SQLite FTS5 cross-agent memory (built-in local MCP, zero raw upload), plus Office Folders, Git Worktrees & Solo SSH.',
+        chips: ['L0/L1 Memory', 'A2A / H2A', 'Office + Git', 'Solo SSH'],
         repo: 'ZevZev-AI/zevzev-studio'
       },
       {
@@ -118,11 +118,11 @@ const copy = {
     ]
   },
   zh: {
-    badge: 'ZevZev 开源生态 · Apache-2.0 · 本地优先基础设施',
-    titleLine1: '面向智能组织的',
-    titleLine2: '开源基础设施底座。',
-    sub: '三个独立解耦、Apache-2.0 开源的核心项目 —— 用 ZevZev Core 声明数字员工与双轨执行内核，用 ZevZev Studio 实现办公与研发双模式协作，用 ZevRoute 保障多场景七层兜底 AI 网关。',
-    exploreCore: '了解 ZevZev Core',
+    badge: 'ZevZev 开源生态 · Bot-First 协作网络 · Local-First 记忆中枢',
+    titleLine1: '让同事与 Agent 先找你的数字分身，',
+    titleLine2: '只在需要拍板时求助真人。',
+    sub: 'ZevZev 是面向智能组织的开源数字员工操作系统 —— 用 ZevZev Core 声明员工即代码与升级契约，用 ZevZev Studio 承载前置分身与本机零上传跨 Agent 记忆中枢（L0/L1/L2），用 ZevRoute 提供七层兜底场景路由 AI 网关。',
+    exploreCore: '探索 ZevZev Studio',
     quickStart: '快速开始',
     triadEyebrow: '开源项目矩阵',
     triadNote: '点击进入各项目独立专页查看架构细节与交互演示',
@@ -134,20 +134,20 @@ const copy = {
         tag: 'zevzev.io/v1',
         tone: 'brand',
         name: 'ZevZev Core',
-        role: '员工即代码协议、双轨 Harness 与 CLI',
-        desc: '声明式 employee.yaml + SOUL.md + skills/ + drills/ 规范、出站型 zevd 守护进程、七阶段受治理生命周期与 zev eval 岗位演练评测。',
+        role: '员工即代码协议、升级红线与双轨 Harness',
+        desc: '声明式 employee.yaml（scopeSummary + escalationRules）+ SOUL.md + skills/ + drills/ 规范、出站型 zevd 守护进程、七阶段受治理生命周期与 zev eval 评测。',
         chips: ['Go', 'zev / zevd', '双轨内核', 'zev eval'],
         repo: 'ZevZev-AI/ZevZev'
       },
       {
-        num: '02 / WORKBENCH',
+        num: '02 / STUDIO',
         to: '/studio',
-        tag: '桌面端 & Web',
+        tag: '前置分身 + L0/L1 记忆',
         tone: 'live',
         name: 'ZevZev Studio',
-        role: '办公与研发双模式人机协作工作台',
-        desc: '面向个人的开源旗舰工作台：白领「办公目录空间」零黑框协作 + 研发隔离 Git Worktree、PTY 终端、单人 SSH 远程开发与 5 原语多员工任务室。',
-        chips: ['Electron + Web', '办公 + 研发', '单人 SSH', 'Team Room'],
+        role: '前置分身宿主、Local-First 记忆中枢与双模式工作台',
+        desc: '个人开源旗舰工作台：本机 SQLite FTS5 无感归档跨 Agent 会话 + 内置本地 MCP（原始聊天零上传）、承载前置分身并原生融合白领办公目录与研发 Git Worktree。',
+        chips: ['L0/L1 零上传记忆', 'A2A / H2A', '办公 + 研发', '单人 SSH'],
         repo: 'ZevZev-AI/zevzev-studio'
       },
       {

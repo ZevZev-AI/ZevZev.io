@@ -82,40 +82,40 @@ const copy = {
         edition: 'OSS · Single-User',
         tone: 'brand',
         name: 'ZevZev Studio',
-        verb: 'Communication & Dual Workbench',
-        desc: 'Everyday office folders + Git worktrees + live streaming chat. Conversations remain read-only until explicitly promoted to a formal Assignment.'
+        verb: 'Primary Bot, L0/L1 Memory & Dual Workbench',
+        desc: 'Hosts each member’s Primary Bot and Local-First Cross-Agent Memory Hub (L0 archive + built-in local MCP). Polls isolated orgId:userId queues, runs Office Folders + Git Worktrees, and keeps raw chats 100% on-device.'
       },
       {
         num: 'PLANE 02',
         edition: 'Team & Enterprise',
         tone: 'live',
         name: 'ZevZev Work',
-        verb: 'Commitments, Inbox & Validation',
-        desc: 'Unified 3-view Human + AI Inbox (My Inbox, Workspace Inbox, Employee Inbox), Findings vs Work Requests, append-only Evidence, and human Validation.'
+        verb: 'Bot-First Network, Escalation Inbox & Validation',
+        desc: 'Runs the Org Bot Directory, A2A · H2A · A2H · H2H collaboration bus, Escalation Inbox (Evidence + Draft), 3-view Human + AI Inbox, and Bot Deflection Rate KPIs.'
       },
       {
         num: 'PLANE 03',
         edition: 'Enterprise Control',
         tone: 'gate',
         name: 'ZevZev Control',
-        verb: 'Authorization, Fence & Broker',
-        desc: 'Non-replayable Leases, Plan-First pauses, short-lived Runtime Fences, and two-phase Trusted Brokers so workers never hold long-lived secrets.'
+        verb: 'ACL, Shared Pools, Fence & Dual-Region Isolation',
+        desc: 'Enforces visibility ACLs (org/admins/private), bot_first/human_approval policies, 12h OpenSSH CA + Zero-SSH E2EE Relay pools, Trusted Brokers, and Global (zevzev.ai) / CN (zevzev.cn) physical isolation.'
       },
       {
         num: 'PLANE 04',
         edition: 'OSS · Apache-2.0',
         tone: 'brand',
         name: 'ZevZev Core',
-        verb: 'Role Spec, Drills & Harness',
-        desc: 'Declarative employee.yaml + SOUL.md + skills/ + drills/ under zevzev.io/v1, executed by outbound-only zevd nodes with zero inbound ports.'
+        verb: 'Employee as Code, Escalation Rules & Harness',
+        desc: 'Declares scopeSummary, escalationRules, SOUL.md, skills/, and drills/ under zevzev.io/v1, executed by outbound-only zevd nodes with zero inbound ports.'
       }
     ],
     ossBoundaryTag: 'OPEN SOURCE (FREE · APACHE-2.0)',
     ossBoundaryDesc:
-      'ZevZev Core (zevzev.io/v1 + Dual-Track Harness + zev / zevd), single-user ZevZev Studio (Desktop & Web + Solo SSH), and ZevRoute (scene-aware AI gateway with L1–L7 fallback) are open source under Apache-2.0 so anyone can adopt the stack with zero lock-in.',
+      'ZevZev Core (zevzev.io/v1 + Dual-Track Harness + zev / zevd), single-user ZevZev Studio (Desktop & Web + Local-First Cross-Agent Memory Hub + Solo SSH), and ZevRoute (scene-aware AI gateway with L1–L7 fallback) are open source under Apache-2.0 with zero lock-in.',
     saasBoundaryTag: 'ZEVZEV CLOUD HYBRID SAAS & ENTERPRISE',
     saasBoundaryDesc:
-      'ZevZev Work (multi-user unified inbox, IM approvals & validation) and ZevZev Control (shared node pools, LLM Gateway, Runtime Fence & Trusted Broker) power ZevZev Cloud Hybrid SaaS — control plane in the cloud while outbound-only zevd keeps code inside your own network.',
+      'ZevZev Work (Org Bot Directory, A2A · H2A · A2H · H2H bus, Escalation Inbox & Feishu/Lark/Slack bridges) and ZevZev Control (12h OpenSSH CA + Zero-SSH E2EE Relay host pools, team_settings sync, Trusted Broker & Global/CN dual-region isolation) power ZevZev Cloud SaaS & Enterprise.',
     harnessEyebrow: 'Dual-Track Execution Harness',
     harnessTitle: 'Native Governed Harness + Pluggable External CLI Adapters.',
     harnessSub:
@@ -159,40 +159,40 @@ const copy = {
         edition: 'OSS · 单人开源',
         tone: 'brand',
         name: 'ZevZev Studio',
-        verb: '管沟通与双模式工作台',
-        desc: '白领办公目录 + 研发 Git Worktree + 实时流式对话；闲聊默认零副作用，达成共识后显式转为正式任务。'
+        verb: '前置分身、本机记忆中枢与双模式工作台',
+        desc: '承载成员前置数字分身与 Local-First 跨 Agent 记忆中枢（L0 原始会话 + 内置本地 MCP）；通过出站 orgId:userId 隔离队列查证作答，原始对话 100% 不离机。'
       },
       {
         num: 'PLANE 02',
         edition: '团队与企业版',
         tone: 'live',
         name: 'ZevZev Work',
-        verb: '管承诺、收件箱与验收',
-        desc: '三视图同构收件箱（My / Workspace / Employee Inbox）、Finding 与 Work Request 双入口、只追加证据链与人类终态验收。'
+        verb: '分身协作网络、求助收件箱与验收',
+        desc: '维护组织分身目录与求助收件箱，统一编排 A2A · H2A · A2H · H2H 四象限流转、三视图同构收件箱与分身自动拦截率（Bot Deflection Rate）量化。'
       },
       {
         num: 'PLANE 03',
         edition: '企业安全控制面',
         tone: 'gate',
         name: 'ZevZev Control',
-        verb: '管授权、围栏与受控代理',
-        desc: '不可重放租约 Lease、Plan-First 暂停、动态 Runtime Fence 与两阶段 Trusted Broker，员工运行态永不触碰长期密钥。'
+        verb: 'ACL、共享主机池、围栏与双区隔离',
+        desc: '强制执行可见性 ACL、自动回复策略、12h OpenSSH CA + Zero-SSH E2EE 中继池、team_settings 策略下发、Trusted Broker 零密钥提交与国际/国内双区物理隔离。'
       },
       {
         num: 'PLANE 04',
         edition: 'OSS · Apache-2.0',
         tone: 'brand',
         name: 'ZevZev Core',
-        verb: '管岗位资产与双轨内核',
-        desc: '以 zevzev.io/v1 管理 employee.yaml + SOUL.md + skills/ + drills/，通过零入站出站型 zevd 节点运行。'
+        verb: '岗位契约、升级规则与双轨内核',
+        desc: '通过 employee.yaml 声明 scopeSummary、escalationRules、SOUL.md、skills/ 与 drills/，由零入站出站型 zevd 节点执行并支持回归演练。'
       }
     ],
     ossBoundaryTag: '开源免费（OSS · Apache-2.0）',
     ossBoundaryDesc:
-      'ZevZev Core（zevzev.io/v1 协议 + 单机双轨 Harness + zev/zevd）、单人版 ZevZev Studio（含单人 SSH 远程开发）以及 ZevRoute（按业务场景路由的七层兜底开源 AI 网关）均以 Apache-2.0 开源，零门槛建立行业标准与生态。',
+      'ZevZev Core（zevzev.io/v1 协议 + 单机双轨 Harness + zev/zevd）、单人版 ZevZev Studio（含 Local-First 跨 Agent 记忆中枢 + 内置本地 MCP + 单人 SSH）以及 ZevRoute（七层兜底开源 AI 网关）均以 Apache-2.0 开源。',
     saasBoundaryTag: 'ZEVZEV CLOUD 混合云 SaaS 与企业版',
     saasBoundaryDesc:
-      'ZevZev Work（多人同构收件箱、飞书/Slack 审批与人类验收）与 ZevZev Control（共享异构节点池、LLM Gateway 总电表、Runtime Fence 与 Trusted Broker）以混合云 SaaS 或私有化交付——控制面免运维，客户本机出站接入，代码不出内网。',
+      'ZevZev Work（组织分身目录、A2A · H2A · A2H · H2H 协作总线、求助收件箱与飞书/Lark/Slack 桥接）与 ZevZev Control（12h OpenSSH CA + Zero-SSH E2EE 中继主机池、策略强制同步、Trusted Broker 与 Global/CN 双区物理隔离）以混合云 SaaS 或私有化交付。',
     harnessEyebrow: '双轨执行内核 · Dual-Track Harness',
     harnessTitle: '自有受治理原生 Harness + 可插拔外部 CLI Adapter 并存。',
     harnessSub:

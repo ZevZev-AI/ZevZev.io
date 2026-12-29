@@ -38,6 +38,16 @@
               type="button"
               role="tab"
               class="wb__mode-btn"
+              :class="{ 'is-active': mode === 'bot' }"
+              :aria-selected="mode === 'bot'"
+              @click="mode = 'bot'"
+            >
+              <span class="mono">◎</span> {{ t.modeBot }}
+            </button>
+            <button
+              type="button"
+              role="tab"
+              class="wb__mode-btn"
               :class="{ 'is-active': mode === 'dev' }"
               :aria-selected="mode === 'dev'"
               @click="mode = 'dev'"
@@ -58,7 +68,7 @@
 
           <span class="status-pill status-pill--live">
             <span class="status-dot" />
-            {{ mode === 'dev' ? t.nodeSsh : t.nodeLocal }}
+            {{ mode === 'bot' ? t.nodeBot : mode === 'dev' ? t.nodeSsh : t.nodeLocal }}
           </span>
         </div>
 
@@ -129,8 +139,18 @@
               </div>
             </div>
 
-            <!-- Mode-Specific Bottom Strip: PTY/Diff for Dev, Clean Deliverable Bar for Office -->
-            <div v-if="mode === 'dev'" class="wb__terminal">
+            <!-- Mode-Specific Bottom Strip: Bot-First Memory & Escalate, PTY/Diff for Dev, Deliverable Bar for Office -->
+            <div v-if="mode === 'bot'" class="wb__terminal">
+              <div class="wb__term-bar mono">
+                <span>LOCAL MCP · sqlite-fts5 (L0/L1) · outbound queue org:ferris</span>
+                <span class="tok-ok">{{ t.botStripKpi }}</span>
+              </div>
+              <pre class="wb__term-code mono"><span class="tok-prompt">A2A</span> <span class="tok-out">@alex/agent → @ferris: "Which Relay endpoint handles CN region Studio sync?"</span>
+ <span class="tok-ok">✓</span> <span class="tok-out">zev_memory_search() matched 3 local sessions · replied in 2.1s (raw history stayed on-device)</span>
+<span class="tok-gate">▲ A2H [ESCALATE] @sam/agent requested prod key rotation → Evidence + Draft queued in Escalation Inbox</span></pre>
+            </div>
+
+            <div v-else-if="mode === 'dev'" class="wb__terminal">
               <div class="wb__term-bar mono">
                 <span>PTY · git worktree (feat/oauth-pkce) · ssh://mac-studio-dev</span>
                 <span class="tok-ok">18/18 tests passed</span>
@@ -174,24 +194,59 @@
 <script setup lang="ts">
 const studioRepo = 'https://github.com/ZevZev-AI/zevzev-studio'
 const { locale } = useLocale()
-const mode = ref<'dev' | 'office'>('dev')
+const mode = ref<'bot' | 'dev' | 'office'>('bot')
 
 const copy = {
   en: {
-    eyebrow: 'Open-Source Workbench · ZevZev Studio',
-    title: 'One open-source workbench. Built for both engineers and business teams.',
-    lede: 'ZevZev Studio is the visual companion to zevzev.io/v1 — delivering a clean, zero-terminal Office Folder mode for operations, marketing, and analysts alongside isolated Git Worktrees, PTY terminals, and single-user SSH remote dev for engineers.',
+    eyebrow: 'Primary Bot Host & Local-First Memory Hub · ZevZev Studio',
+    title: 'Your Primary Bot workbench — zero raw cloud upload, built for engineers and business teams.',
+    lede: 'ZevZev Studio runs each member’s Primary Bot (@handle) and Local-First Cross-Agent Memory Hub (L0/L1) right on-device. Deflect routine A2A/H2A lookups automatically while switching seamlessly between isolated Git Worktrees and zero-terminal Office Folders.',
     repoCta: 'ZevZev Studio on GitHub',
     runLocal: 'Run Locally',
+    modeBot: 'Primary Bot & L0/L1 Memory',
     modeDev: 'Git Worktree (Dev)',
     modeOffice: 'Office Folder (Business)',
+    nodeBot: 'L0/L1 On-Device · Zero Raw Upload',
     nodeSsh: 'Local + SSH Remote',
     nodeLocal: 'Local Folder · No Terminal',
-    sidebarWorkspaces: 'WORKSPACES',
-    sidebarEmployees: 'ACTIVE EMPLOYEES',
+    botStripKpi: '78% Bot Deflection · 0 Raw Chats Uploaded',
+    sidebarWorkspaces: 'WORKSPACES & MEMORY',
+    sidebarEmployees: 'PRIMARY BOT & EMPLOYEES',
     officeZeroCliTag: 'ZERO GIT · ZERO TERMINAL CLUTTER',
     officeZeroCliMsg: 'Files stay directly inside your local folder — review deliverables and export zevzev.io/v1 YAML in one click.',
     views: {
+      bot: {
+        workspaces: [
+          { name: '◎ @ferris · Primary Bot', tag: 'bot_first', active: true },
+          { name: '◈ Local Memory (L0)', tag: 'mcp', active: false },
+          { name: '⎇ billing-api', tag: 'worktree', active: false },
+          { name: '◰ q4-launch', tag: 'folder', active: false }
+        ],
+        employees: [
+          { name: '@ferris Bot', role: 'Primary', state: 'live' },
+          { name: 'L0 Memory', role: 'SQLite', state: 'brand' },
+          { name: 'Escalations', role: '1 pending', state: 'gate' }
+        ],
+        missionTitle: 'Primary Bot · On-Device A2A / H2A Deflection & Escalation Inbox',
+        missionMeta: 'outbound org:ferris · ACL: org · zev_memory_search active · 0 raw cloud upload',
+        modePill: 'Bot-First · L0/L1 Local',
+        cards: [
+          {
+            actor: 'A2A · Auto-Deflected (@alex/agent)',
+            status: 'Answered · 2.1s',
+            tone: 'live',
+            msg: 'Queried on-device L0 SQLite FTS5 memory & local repo via built-in MCP; returned policy-filtered CN Relay domain config with zero human interruption.',
+            artifact: 'L1 local lookup · raw chats stayed on-device'
+          },
+          {
+            actor: 'A2H · [ESCALATE] (@sam/agent)',
+            status: 'Escalation Inbox',
+            tone: 'gate',
+            msg: 'Production signing-key rotation hit approval_required redline. Pre-checked staging evidence and drafted a 1-click approval reply for human sign-off.',
+            artifact: 'Evidence + Draft ready · 1-click approve'
+          }
+        ]
+      },
       dev: {
         workspaces: [
           { name: '⎇ billing-api', tag: 'worktree', active: true },
@@ -204,14 +259,14 @@ const copy = {
           { name: 'ZevOps', role: 'SRE', state: 'gate' }
         ],
         missionTitle: 'Mission · OAuth PKCE Migration & Pool Hardening',
-        missionMeta: 'git worktree · feat/oauth-pkce · 3 employees · File Claims active',
+        missionMeta: 'git worktree · feat/oauth-pkce · 3 employees · L0 cross-agent MCP linked',
         modePill: 'Engineering Mode',
         cards: [
           {
             actor: 'ZevDev · Engineering',
             status: 'Running',
             tone: 'live',
-            msg: 'Implemented PKCE verifier in isolated worktree and brought unit test coverage to 94%.',
+            msg: 'Implemented PKCE verifier in isolated worktree using shared L0 local memory across coding agents; unit test coverage reached 94%.',
             artifact: 'locked: src/auth/pkce.ts'
           },
           {
@@ -249,7 +304,7 @@ const copy = {
             actor: 'ZevDesk · Office & Support',
             status: 'Running',
             tone: 'brand',
-            msg: 'Drafting customer-facing release FAQ and syncing glossary updates to the shared team wiki.',
+            msg: 'Drafting customer-facing release FAQ and syncing approved answers back into shared team skills.',
             artifact: 'draft: Q4-Launch-Brief.md'
           }
         ]
@@ -257,46 +312,81 @@ const copy = {
     },
     pillars: [
       {
-        badge: 'OSS · FREE',
+        badge: 'OSS · L0 MEMORY',
         enterprise: false,
-        title: 'Local-First + Single-User SSH',
-        desc: 'Run natively on macOS, Linux, or Windows via Electron & Web, and connect over SSH to your own remote dev machine.'
+        title: 'Local-First Cross-Agent Memory Hub',
+        desc: 'Auto-index multi-agent sessions locally in SQLite FTS5 and share context via built-in MCP (zev_memory_search) — never lose context when switching tools, with zero raw cloud upload.'
       },
       {
-        badge: 'ZEVZEV.IO/V1',
+        badge: 'BOT-FIRST · L1',
         enterprise: false,
-        title: 'Visual Employee YAML Debugger',
-        desc: 'Create, inspect, test, and one-click export standard zevzev.io/v1 manifests directly from the workbench.'
+        title: 'Primary Bot Host & [ESCALATE] Wire',
+        desc: 'Run your @handle Primary Bot on-device via outbound orgId:userId queues. Deflect routine A2A/H2A queries locally and escalate edge cases with Evidence + Draft.'
       },
       {
-        badge: 'API + CLI',
+        badge: 'DUAL MODE + SSH',
         enterprise: false,
-        title: 'Runtime Neutral Execution',
-        desc: 'Combine OpenAI-compatible APIs (cloud, gateways, local Ollama) with local CLI coding agents in one mission.'
+        title: 'Office Folders + Git Worktrees + YAML',
+        desc: 'Zero-terminal Office Folders for business teams, isolated Git Worktrees + PTY + Solo SSH for engineers, plus a visual zevzev.io/v1 YAML debugger.'
       },
       {
-        badge: 'OPEN-CORE',
+        badge: 'ZEVZEV CLOUD',
         enterprise: true,
-        title: 'Clean Scale to Team & Enterprise',
-        desc: 'Single-user Studio is open-source. Upgrade at zevzev.ai when you need multi-user shared node pools, SSO, and RBAC.'
+        title: 'Scale to Bot-First Org Network',
+        desc: 'Upgrade at zevzev.ai (Global) or zevzev.cn (CN isolated) for Org Bot Directory, Escalation Inbox, 12h OpenSSH CA + Zero-SSH E2EE Relay shared pools & IM bridges.'
       }
     ]
   },
   zh: {
-    eyebrow: '开源可视化工作台 · ZEVZEV STUDIO',
-    title: '一套开源人机工作台，原生融合白领办公与研发工程。',
-    lede: 'ZevZev Studio 是 zevzev.io/v1 协议的旗舰可视化工作台 —— 为运营、市场、分析与客服团队提供零黑框的「办公目录模式」，同时为研发工程师解锁隔离 Git Worktree、内置 PTY 终端与单人 SSH 远程开发。',
+    eyebrow: '前置数字分身宿主 × 本机跨 Agent 记忆中枢 · ZEVZEV STUDIO',
+    title: '你的前置数字分身工作台：跨 Agent 记忆留本地，办公与研发双模式一体。',
+    lede: 'ZevZev Studio 在成员本机承载前置数字分身（Primary Bot）与 Local-First 跨 Agent 记忆中枢（L0/L1）—— 原始对话 100% 不离机，自动拦截 A2A / H2A 常规问询，同时原生融合白领办公目录与研发隔离 Git Worktree。',
     repoCta: '访问 ZevZev Studio 仓库',
     runLocal: '本地启动',
+    modeBot: '前置分身 & 本机记忆 (L0/L1)',
     modeDev: '研发工作树模式 (Git)',
     modeOffice: '办公目录模式 (Folder)',
+    nodeBot: 'L0/L1 原始零上传 · 出站隔离',
     nodeSsh: '本机 + 单人 SSH 远程机',
     nodeLocal: '本地目录 · 零命令行门槛',
-    sidebarWorkspaces: '工作空间',
-    sidebarEmployees: '在岗数字员工',
+    botStripKpi: '分身拦截率 78% · 0 条原始聊天上传云端',
+    sidebarWorkspaces: '工作空间与本机记忆',
+    sidebarEmployees: '前置分身与在岗员工',
     officeZeroCliTag: '无需 GIT · 自动隐藏终端黑框',
     officeZeroCliMsg: '全部产出直接落盘在你的本地办公文件夹中，可审阅交付物并一键导出标准 zevzev.io/v1 清单。',
     views: {
+      bot: {
+        workspaces: [
+          { name: '◎ @ferris · 前置分身', tag: 'bot_first', active: true },
+          { name: '◈ 本机记忆档案 (L0)', tag: 'mcp', active: false },
+          { name: '⎇ billing-api', tag: 'worktree', active: false },
+          { name: '◰ q4-launch', tag: 'folder', active: false }
+        ],
+        employees: [
+          { name: '@ferris 分身', role: '前置', state: 'live' },
+          { name: 'L0 记忆库', role: 'SQLite', state: 'brand' },
+          { name: '求助收件箱', role: '1 待拍板', state: 'gate' }
+        ],
+        missionTitle: '前置数字分身 · 本机 A2A / H2A 自动拦截与求助升级',
+        missionMeta: '出站隔离 org:ferris · 可见性: org · 内置 MCP zev_memory_search 运行中 · 原始对话不离机',
+        modePill: 'Bot-First · L0/L1 本机大脑',
+        cards: [
+          {
+            actor: 'A2A · 自动拦截（@alex/agent 提问）',
+            status: '2.1s 已回复',
+            tone: 'live',
+            msg: '分身通过内置本地 MCP 检索 L0 SQLite FTS5 会话与本地仓库，按策略脱敏回传国内区 Relay 域名配置，双方真人零打扰。',
+            artifact: 'L1 本机查证 · 原始聊天 100% 留本地'
+          },
+          {
+            actor: 'A2H · [ESCALATE]（@sam/agent 请求审批）',
+            status: '待真人拍板',
+            tone: 'gate',
+            msg: '生产签名密钥轮换命中 approval_required 红线，分身已完成预发核查并生成建议草稿，等待真人在求助收件箱一键批准。',
+            artifact: 'Evidence + Draft 已就绪 · 1-Click 审批'
+          }
+        ]
+      },
       dev: {
         workspaces: [
           { name: '⎇ billing-api', tag: 'worktree', active: true },
@@ -309,14 +399,14 @@ const copy = {
           { name: 'ZevOps', role: '运维', state: 'gate' }
         ],
         missionTitle: 'Mission · OAuth PKCE 升级与连接池加固',
-        missionMeta: 'git worktree · feat/oauth-pkce · 3 位员工并行 · 文件认领防冲突',
+        missionMeta: 'git worktree · feat/oauth-pkce · 3 位员工并行 · 已接入 L0 跨 Agent 本地 MCP 记忆',
         modePill: '研发工作树模式',
         cards: [
           {
             actor: 'ZevDev · 研发工程师',
             status: '运行中',
             tone: 'live',
-            msg: '已在隔离 Worktree 完成 PKCE 校验实现，并将单测覆盖率提升至 94%。',
+            msg: '通过本机 L0 跨 Agent 记忆无缝衔接上次排障上下文，在隔离 Worktree 完成 PKCE 实现并将单测覆盖率提升至 94%。',
             artifact: '已锁定: src/auth/pkce.ts'
           },
           {
@@ -354,7 +444,7 @@ const copy = {
             actor: 'ZevDesk · 办公与服务',
             status: '运行中',
             tone: 'brand',
-            msg: '正在结合最新数据撰写对外发布 FAQ，并同步更新团队知识库词条。',
+            msg: '正在结合最新数据撰写对外发布 FAQ，并将审批通过的高频问答一键沉淀至团队技能库。',
             artifact: '草稿: Q4-Launch-Brief.md'
           }
         ]
@@ -362,28 +452,28 @@ const copy = {
     },
     pillars: [
       {
-        badge: 'OSS · 免费开源',
+        badge: 'OSS · L0 本地记忆',
         enterprise: false,
-        title: '本地优先 + 单人 SSH 远程开发',
-        desc: '提供 Web 与 Electron 桌面壳，支持本机零配置运行，也可通过 SSH 直连你自己的远程 Mac / Linux 服务器。'
+        title: 'Local-First 跨 Agent 记忆中枢',
+        desc: '本机 SQLite FTS5 无感归档多 Agent 会话，通过内置本地 MCP（zev_memory_search）跨工具共享上下文，原始聊天 100% 不离机。'
       },
       {
-        badge: 'ZEVZEV.IO/V1',
+        badge: 'BOT-FIRST · L1',
         enterprise: false,
-        title: '可视化 Employee YAML 调试器',
-        desc: '在界面内编排岗位、技能与审批策略，双向同步并一键导出标准 zevzev.io/v1 声明式清单。'
+        title: '前置数字分身宿主与 [ESCALATE]',
+        desc: '通过出站 orgId:userId 隔离队列承接组织内 A2A / H2A 问询，本机检索脱敏作答，触及红线时携证据与草稿升级真人。'
       },
       {
-        badge: 'API + CLI',
+        badge: '双模式 + 单人 SSH',
         enterprise: false,
-        title: '双执行引擎无缝混编',
-        desc: '同一任务室可同时调度 OpenAI 兼容模型 API（云端 / 网关 / 本地 Ollama）与本机研发 CLI Agent。'
+        title: '办公目录 + Git Worktree + YAML 调试',
+        desc: '白领零黑框办公目录与研发隔离 Git Worktree / PTY / 单人 SSH 远程开发无缝切换，支持可视化 zevzev.io/v1 清单调试。'
       },
       {
-        badge: 'OPEN-CORE',
+        badge: 'ZEVZEV CLOUD',
         enterprise: true,
-        title: '清晰的开源与企业版边界',
-        desc: '单人极致干活体验全量开源；团队需要多人共享异构节点池、统一凭据池与 RBAC 审计时可平滑升级至 zevzev.ai。'
+        title: '平滑接入 Bot-First 组织协作网络',
+        desc: '团队升级至 zevzev.ai（国际）/ zevzev.cn（国内物理隔离）即可开启组织分身目录、求助收件箱、12h OpenSSH CA + Zero-SSH 中继池与飞书/Slack 桥接。'
       }
     ]
   }

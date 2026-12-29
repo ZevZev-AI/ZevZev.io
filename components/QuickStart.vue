@@ -121,12 +121,12 @@ curl http://127.0.0.1:7833/v1/employees`,
     raw: `git clone https://github.com/ZevZev-AI/zevzev-studio.git && cd zevzev-studio
 pnpm install
 pnpm dev`,
-    html: `<span class="tok-comment"># Clone and run open-source ZevZev Studio (Desktop &amp; Web workbench)</span>
+    html: `<span class="tok-comment"># Clone and run open-source ZevZev Studio (Primary Bot + L0/L1 Memory + Dual Workbench)</span>
 <span class="tok-prompt">$</span> <span class="tok-cmd">git clone https://github.com/ZevZev-AI/zevzev-studio.git &amp;&amp; cd zevzev-studio</span>
 <span class="tok-prompt">$</span> <span class="tok-cmd">pnpm install &amp;&amp; pnpm dev</span>
 
-<span class="tok-out">ZevZev Studio Ready → </span><span class="tok-key">Desktop + Web Workbench</span> <span class="tok-ok">✓</span>
-<span class="tok-out">Modes: </span><span class="tok-str">Office Folder</span><span class="tok-out"> · </span><span class="tok-str">Git Worktree</span><span class="tok-out"> · </span><span class="tok-str">SSH Remote</span><span class="tok-out"> · </span><span class="tok-gate">Approval Gates</span>`
+<span class="tok-out">ZevZev Studio Ready → </span><span class="tok-key">Primary Bot + Local MCP Memory (L0/L1)</span> <span class="tok-ok">✓</span>
+<span class="tok-out">Modes: </span><span class="tok-str">Bot-First A2A/H2A</span><span class="tok-out"> · </span><span class="tok-str">Office Folder</span><span class="tok-out"> · </span><span class="tok-str">Git Worktree</span><span class="tok-out"> · </span><span class="tok-gate">[ESCALATE] Inbox</span>`
   },
   {
     id: 'zevroute' as const,
